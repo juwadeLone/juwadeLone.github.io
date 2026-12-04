@@ -85,7 +85,8 @@ td.r,th.r{text-align:right}
 form{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:28px;display:grid;grid-template-columns:1fr 1fr;gap:14px}
 label{font-size:13px;font-weight:600;display:flex;flex-direction:column;gap:6px}
 label.full{grid-column:1/-1}
-input,select,textarea{font:inherit;font-weight:400;font-size:14px;padding:10px 12px;border:1px solid var(--border);border-radius:8px;background:#fff;color:var(--text)}
+input,select,textarea{font:inherit;font-weight:400;font-size:14px;padding:10px 12px;border:1px solid var(--border);border-radius:8px;background:#fff;color:var(--text);min-width:0;width:100%}
+.contact>*,form label{min-width:0}
 input:focus,select:focus,textarea:focus{outline:2px solid var(--primary);outline-offset:0;border-color:transparent}
 textarea{min-height:110px;resize:vertical}
 .fnote{grid-column:1/-1;font-size:12.5px;color:var(--muted);margin:0}
@@ -387,6 +388,18 @@ footer h4{color:#fff}footer a{color:#bdb8ad}
 .reveal{opacity:1!important;transform:none!important;filter:none!important}
 @media(max-width:900px){.hero h1{font-size:32px}.chips{grid-template-columns:1fr 1fr 1fr}.kpi{border-bottom:1px solid var(--border)}}
 @media(max-width:560px){.bars div{flex-wrap:wrap}.bars em{white-space:normal}}
+.btn{white-space:nowrap}
+.hero p.devs{font-family:var(--mono);font-size:12.5px;letter-spacing:.01em}
+@media(max-width:900px){.hero-g{grid-template-columns:1fr;gap:32px}}
+@media(max-width:560px){
+ .bar{height:54px}.brand{font-size:16px}.brand span{display:none}
+ .bar-r{gap:8px}.bar .btn{padding:7px 12px;font-size:13px}.lang{padding:4px 8px}
+ .hero{padding:40px 0 40px}.hero h1{font-size:30px}
+ .chips{grid-template-columns:1fr}
+ .chip,.chip+.chip{border-right:0;border-bottom:1px solid var(--border);padding:10px 0;display:flex;align-items:baseline;gap:12px}
+ .chip b{display:inline;font-size:17px;min-width:96px}
+ .finder a{font-size:14px}.finder .fdots{display:none}
+}
 </style>
 </head>
 <body>
@@ -419,10 +432,10 @@ footer h4{color:#fff}footer a{color:#bdb8ad}
 <section class="hero">
   <div class="wrap hero-g">
     <div>
-      <div class="eyebrow">FPGA 板卡 · 成像算法 · 抗辐射评估 · 高速 IP</div>
-      <h1>FPGA 信号处理与高速 IP<br><em>Artix-7 / Kintex-7 / Virtex-7 · Versal · RFSoC</em></h1>
-      <p>为科研院所与企业提供 FPGA 板卡定制、信号处理算法上板部署、抗辐射可靠性评估，以及 100GbE / NVMe / JESD204 / RFSoC 工业级 IP 授权。</p>
-      <p>SAR 成像已在 Artix-7、Kintex-7、Virtex-7 上板实现；高速 IP 覆盖 AMD Versal / RFSoC / UltraScale+ 平台。</p>
+      <div class="eyebrow">FPGA 板卡 · SAR 成像上板 · 抗辐射评估 · 高速 IP</div>
+      <h1>从算法到上板，<br><em>从实验室到在轨。</em></h1>
+      <p>为科研院所与企业提供 FPGA 板卡定制、信号处理算法上板部署、抗辐射可靠性评估，以及 100GbE / NVMe / JESD204 / RFSoC 自研高速 IP 授权。</p>
+      <p class="devs">SAR 成像已在 Artix-7 / Kintex-7 / Virtex-7 上板实现 · 高速 IP 覆盖 AMD Versal / RFSoC / UltraScale+</p>
       <div class="cta">
         <a class="btn btn-p" href="#inquiry">咨询项目</a>
         <a class="btn btn-g" href="#services">查看服务</a>
@@ -435,7 +448,7 @@ footer h4{color:#fff}footer a{color:#bdb8ad}
     </div>
     <figure class="shot">
       <img src="assets/sar/dubai-no-cfbp.webp" alt="Smartsat-X1 迪拜星载 SAR 实测聚焦图">
-      <figcaption><b>Dubai · Smartsat-X1</b><span>星载大斜视 · NO-CFBP 聚焦 · 2026</span></figcaption>
+      <figcaption><b>Dubai · Smartsat-X1</b><span>星载大斜视 · NO-CFBP 聚焦 · 2025</span></figcaption>
     </figure>
   </div>
 </section>
@@ -444,14 +457,14 @@ footer h4{color:#fff}footer a{color:#bdb8ad}
   <div class="wrap reveal">
     <div class="idx">Services · 服务</div>
     <h2>从需求，到上板运行。</h2>
-    <p class="lead">每个项目由开发者直接对接。先梳理需求，再书面约定交付物与周期。</p>
+    <p class="lead">每个项目由技术负责人直接对接。先梳理需求，再书面约定交付物与周期。</p>
     <div class="svc">
       <article class="card"><i class="no">01</i><h3>FPGA 板卡定制与调试</h3><p class="tag">适合需要专用 FPGA 硬件，或现有板卡调不通的团队。</p>
         <ul class="feat one"><li>需求梳理与器件选型（A7 / K7 / V7）</li><li>原理图与 PCB 设计</li><li>DDR3、千兆以太网、PCIe、UART 接口调通</li><li>上电调试与测试报告</li></ul></article>
       <article class="card"><i class="no">02</i><h3>算法 FPGA 部署</h3><p class="tag">已有 MATLAB / Python 算法，需要在 FPGA 上实时运行。</p>
         <ul class="feat one"><li>定点化建模与精度评估</li><li>RTL 实现与时序收敛</li><li>上板验证，输出与模型逐点比对</li><li>主机端数据收发与控制软件</li></ul></article>
       <article class="card"><i class="no">03</i><h3>计算 IP 与高速接口 IP</h3><p class="tag">需要可直接集成的计算模块或高速互联 / 存储 IP。</p>
-        <ul class="feat one"><li>FFT、CORDIC，可选 ECC / TMR 容错版本</li><li>100GbE TCP/UDP、NVMe Host、AXI DMA</li><li>JESD204B/C 射频链路集成</li><li>网表 / 源码两种授权</li></ul></article>
+        <ul class="feat one"><li>FFT、CORDIC，可选 ECC / 三模冗余容错版本</li><li>100GbE TCP/UDP、NVMe Host、AXI DMA</li><li>JESD204B/C 射频链路集成</li><li>网表 / 源码两种授权</li></ul></article>
       <article class="card hot"><i class="no">04</i><h3>抗辐射可靠性评估 <span class="badge">特色</span></h3><p class="tag">星载、机载项目评估单粒子翻转对系统的影响。</p>
         <ul class="feat one"><li>在轨辐射效应仿真：翻转率、敏感模块、功能后果</li><li>基于 SEM 的配置存储器故障注入</li><li>三模冗余、ECC 等加固方案设计</li><li>故障统计与评估报告</li></ul></article>
     </div>
@@ -489,7 +502,7 @@ footer h4{color:#fff}footer a{color:#bdb8ad}
           <li><b>在轨翻转率报告：</b>按轨道、屏蔽厚度与器件，给出 CRAM、BRAM、FF 每天翻转次数与任务期统计</li>
           <li><b>敏感模块定位：</b>导入 Vivado 设计，按层级划分模块，找出最易出问题的部分</li>
           <li><b>功能后果评估：</b>把翻转注入处理链路，看输出图像或数据受多大影响</li>
-          <li><b>加固方案对比：</b>结合 TMR、ECC、配置刷新与板级 SEM 注入，对比加固前后效果</li>
+          <li><b>加固方案对比：</b>结合三模冗余（TMR）、ECC、配置刷新与板级 SEM 注入，对比加固前后效果</li>
         </ul>
         <ul class="flow"><li>SPENVIS / CREME96</li><li>Bethe-Bloch LET</li><li>Weibull 截面</li><li>IGRF-13</li><li>泊松任务统计</li></ul>
         <p class="note">当前模型尚未包含太阳粒子事件、俘获质子与总剂量效应；仿真用于设计阶段评估，不替代束流试验。</p>
@@ -497,8 +510,8 @@ footer h4{color:#fff}footer a{color:#bdb8ad}
     </div>
     <a href="radiation-lab.html" class="card" style="display:block;text-decoration:none;color:inherit;border-color:var(--accent);background:linear-gradient(135deg,rgba(201,111,59,.08),rgba(154,63,31,.05))">
       <div class="idx" style="margin-bottom:6px">Interactive · 在线仿真</div>
-      <h3>在轨辐射效应仿真实验室 — 点进去，看着比特翻转发生</h3>
-      <p class="tag">真实 SPENVIS CREME96 LET 谱抽样 + Lee 2014 实测 Weibull 截面，速率标定到平台验证值。可选资源、加固方式与时间加速，实时 Monte Carlo 对比模型预测。</p>
+      <h3>在线仿真实验室：亲眼看比特如何翻转</h3>
+      <p class="tag">基于真实 SPENVIS CREME96 LET 谱抽样和公开文献的实测 Weibull 截面，速率标定到平台验证值。可选资源类型、加固方式与时间加速，实时 Monte Carlo 结果与模型预测对照。</p>
       <span class="btn btn-p" style="margin-top:10px;display:inline-block">▶ 打开仿真实验室</span>
     </a>
   </div>
@@ -512,8 +525,8 @@ footer h4{color:#fff}footer a{color:#bdb8ad}
     <div class="kpis">
       <div class="kpi"><b>12,000</b><span>有效板级注入（次）</span></div>
       <div class="kpi"><b>10</b><span>实测设计版本</span></div>
-      <div class="kpi"><b>15×</b><span>CSA 整体 TMR 敏感位下降</span></div>
-      <div class="kpi"><b>11×</b><span>BP 运行时检查敏感位下降</span></div>
+      <div class="kpi"><b>1/15</b><span>CSA 整体三模冗余后的敏感位</span></div>
+      <div class="kpi"><b>1/11</b><span>BP 运行时检查后的敏感位</span></div>
     </div>
     <div class="two">
       <article class="card">
@@ -540,7 +553,7 @@ footer h4{color:#fff}footer a{color:#bdb8ad}
         <h4 class="sub" style="margin-top:22px">实测结论</h4>
         <ul class="feat one">
           <li>不加保护时，5.8%（BP）到 6.9%（CSA）的随机配置位翻转会让成像失效或挂死</li>
-          <li>整体 TMR 效果最好（约 1/15），但 DSP 用量从 173 增至 493</li>
+          <li>整体三模冗余效果最好（约 1/15），但 DSP 用量从 173 增至 493</li>
           <li>降精度冗余不增加 DSP，最佳方案约 1/4；副本位宽偏离计算值都会变差</li>
           <li>BP 运行时检查：71 次报警全部自动重跑恢复，无挂死</li>
         </ul>
@@ -556,10 +569,11 @@ footer h4{color:#fff}footer a{color:#bdb8ad}
     <h2>A7、K7、V7 板卡平台</h2>
     <p class="lead">从紧凑原型到超大规模成像，按数据规模与接口需求选型；接口、存储与器件可按项目定制。</p>
     <div class="trust">
-      <div><h4>实测再上架</h4><p>页面的速率与成像数字全部在真实板卡上测得，并说明测量方法，不写理论峰值。</p></div>
+      <div><h4>数字有出处</h4><p>实测数字注明测量条件；仿真和模型结果单独标注。</p></div>
       <div><h4>交付前过测试</h4><p>每块板卡发货前通过接口与存储测试，箱内有什么、没有什么，按书面清单交付。</p></div>
       <div><h4>边界写清楚</h4><p>哪些交付源码、哪些是网表或参考工程，合作之前一页写明白。</p></div>
     </div>
+    <h4 class="sub">怎么选</h4>
     <div class="finder">
       <a href="#cases"><span class="fno">1a</span>验证 SAR 算法原型，规模与预算有限<span class="fdots"></span><span class="fto">A7 板卡</span></a>
       <a href="#injection"><span class="fno">1b</span>2048×2048 全尺寸成像流水线，要加固证据<span class="fdots"></span><span class="fto">K7 板卡</span></a>
@@ -608,9 +622,9 @@ footer h4{color:#fff}footer a{color:#bdb8ad}
         <p class="note">已实现 256²、2048²、4096² 三种规模定点 CSA。</p></article>
       <article class="card"><h3>BP · 反投影算法</h3><p class="tag">按轨迹计算每个像素斜距，取样补偿相位，沿合成孔径相干累加。</p>
         <ol class="steps-ol"><li>距离压缩</li><li>像素与脉冲配对，计算斜距</li><li>插值与相位补偿</li><li>沿孔径相干累加输出</li></ol>
-        <p class="note">已实现 2048²，提供无保护 / TMR / 运行时检查三种配置。</p></article>
+        <p class="note">已实现 2048²，提供无保护 / 三模冗余 / 运行时检查三种配置。</p></article>
       <article class="card"><h3>FFT · 流式变换算子</h3><p class="tag">1024 点、四路、十级并行 SDF FFT，纯 SystemVerilog RTL。</p>
-        <table><tr><td>保护变体</td><td class="r">无保护 / ECC / TMR</td></tr><tr><td>时钟约束</td><td class="r">125 MHz · Vivado 2022.1</td></tr></table></article>
+        <table><tr><td>保护变体</td><td class="r">无保护 / ECC / 三模冗余</td></tr><tr><td>时钟约束</td><td class="r">125 MHz · Vivado 2022.1</td></tr></table></article>
       <article class="card"><h3>CORDIC · 相位到正弦</h3><p class="tag">全展开流水旋转 CORDIC，12 位相位 → 12 位 sin，13 次迭代。</p>
         <table><tr><td>内部 X/Y</td><td class="r">19 位，不使用 DSP</td></tr><tr><td>延迟</td><td class="r">15 个 CE 周期（RTL）</td></tr></table></article>
     </div>
@@ -640,56 +654,56 @@ footer h4{color:#fff}footer a{color:#bdb8ad}
 <section class="s" id="ip">
   <div class="wrap reveal">
     <div class="idx">High-Speed IP · 高速 IP 核心</div>
-    <h2>主打高性能 FPGA IP 核心</h2>
-    <p class="lead">全 RTL 自研、上板严苛压力测试，可交付网表或全套源码。</p>
+    <h2>自研高速 FPGA IP</h2>
+    <p class="lead">全部 RTL 自研，在真实硬件上做过压力测试，可交付网表或完整源码。</p>
 
     <article class="card">
       <figure class="bimg"><img src="assets/boards/100gbe-render.webp" alt="验证平台示意渲染" loading="lazy"><figcaption>示意渲染 · 非实物</figcaption></figure>
       <h3>100GbE TCP/UDP 全硬件协议栈 IP</h3>
-      <p class="tag">全 RTL 硬件线速处理，彻底卸载 CPU 协议栈负荷，赋能超低时延网络互联</p>
-      <div class="value"><b>应用价值：</b>专为 AI 智算中心分布式互联、量化高频低时延交易及大规模数据中心流量线速捕获设计。零 CPU 开销，纳秒级微架构转发。</div>
+      <p class="tag">TCP/UDP 全部由硬件处理，不占用 CPU。</p>
+      <div class="value"><b>适用场景：</b>AI 集群分布式互联、数据中心流量线速捕获，以及需要 FPGA 直接收发 TCP 数据的设备。</div>
       <ul class="feat">
         <li>目标平台：AMD Versal Premium（集成 MRMAC 硬核，支持移植其他平台）</li>
-        <li>全硬件流水线：TCP/UDP/IPv4 协议全由 RTL 处理，零 CPU 占用</li>
+        <li>全硬件流水线：TCP/UDP/IPv4 全部由 RTL 处理，不占用 CPU</li>
         <li>多会话独立收发：支持 16 个并发 TCP 会话（深度可扩展），会话互不阻塞</li>
         <li>双模工作：支持服务端（Server）与客户端（Client）工作模式</li>
-        <li>完备协议支持：VLAN、巨型帧、ARP、ICMP、IGMP 组播、802.3x PAUSE</li>
-        <li>工业级鲁棒性：窗口缩放、时间戳、SACK、快速重传、SYN Cookie 防攻击</li>
-        <li>友好接口与生态：标准 AXI4-Stream 用户接口，随附多路应用参考范例</li>
-        <li>交付标准：提供经过上板严苛压力测试的 Netlist 网表或全套 RTL 源码</li>
+        <li>协议支持：VLAN、巨型帧、ARP、ICMP、IGMP 组播、802.3x PAUSE</li>
+        <li>可靠性：窗口缩放、时间戳、SACK、快速重传、SYN Cookie 防攻击</li>
+        <li>接口：标准 AXI4-Stream 用户接口，附多路应用参考例程</li>
+        <li>交付：经上板压力测试的网表，或完整 RTL 源码</li>
       </ul>
       <table>
-        <tr><th>测试项与测试场景</th><th class="r">实测验证数据</th></tr>
-        <tr><td>TCP 线速发送（硬件上板实测，MTU 9000）</td><td class="r"><b>98.9 Gb/s</b>（达到物理线速）</td></tr>
-        <tr><td>TCP 硬件接收（硬件上板实测，MTU 9000）</td><td class="r"><b>74.0 Gb/s</b>（超高吞吐接收）</td></tr>
-        <tr><td>全双工收发同时（硬件上板实测）</td><td class="r"><b>合计 99.6 Gb/s</b>（双向饱和传输）</td></tr>
-        <tr><td>60 分钟严苛混合流量连续满载长测</td><td class="r"><b>零丢包、零错误</b>，累计 TCP 传输 <b>39.8 TB</b></td></tr>
+        <tr><th>测试项</th><th class="r">上板实测结果</th></tr>
+        <tr><td>TCP 发送（MTU 9000）</td><td class="r"><b>98.9 Gb/s</b>（接近 100GbE 线速）</td></tr>
+        <tr><td>TCP 接收（MTU 9000）</td><td class="r"><b>74.0 Gb/s</b></td></tr>
+        <tr><td>全双工同时收发</td><td class="r">双向同时，<b>各约 50 Gb/s</b>（合计 99.6 Gb/s）</td></tr>
+        <tr><td>60 分钟混合流量满载长测</td><td class="r"><b>零丢包、零错误</b>，累计传输 <b>39.8 TB</b></td></tr>
       </table>
-      <p class="note">注：以上测试基于 AMD Versal Premium 平台及实物光模块链路测试环境。</p>
+      <p class="note">注：以上数据在 AMD Versal Premium 平台、实物光模块链路上测得。</p>
     </article>
 
     <article class="card" id="nvme">
       <figure class="bimg"><img src="assets/boards/nvme-render.webp" alt="验证平台示意渲染" loading="lazy"><figcaption>示意渲染 · 非实物</figcaption></figure>
-      <h3>NVMe Host 高性能控制器 IP</h3>
-      <p class="tag">自研原生 FPGA NVMe 主机控制器，突破雷达高速记录与大模型数据读取瓶颈</p>
-      <div class="value"><b>应用价值：</b>专为宽带雷达无损数据记录、工业高速视觉采集及 NVMe-oF 存储加速节点设计，无需工控机介入即可直驱高速 NVMe SSD 阵列。</div>
+      <h3>NVMe Host 控制器 IP</h3>
+      <p class="tag">FPGA 原生 NVMe 主机控制器，不经过 CPU 或工控机，直接读写 SSD。</p>
+      <div class="value"><b>适用场景：</b>宽带雷达无损数据记录、高速视觉采集、NVMe-oF 存储加速节点。</div>
       <ul class="feat">
         <li>目标平台：AMD Versal Premium / UltraScale+ 系列</li>
-        <li>主机接口：PCIe Gen4（16 GT/s）x4，提供极高数据吞吐带宽</li>
-        <li>存储拓扑：支持多盘并发存储应用，支持多盘并行读写流水线调度</li>
-        <li>极简数据流：原生 AXI4-Stream 主机数据接口，直连前端采集或网络流</li>
-        <li>可靠性设计：多级可配置硬件缓冲、完善的超时容错与自愈恢复机制</li>
-        <li>指令完备性：深度支持 NVMe 命令集及 Deallocate / TRIM 存储管理指令</li>
-        <li>验证完备度：内建完备的 UVM/SystemVerilog 仿真环境与自动化回归用例</li>
-        <li>交付物：经过商业级固态硬盘批量验证的工程网表或完整 RTL 源码</li>
+        <li>主机接口：PCIe Gen4（16 GT/s）×4</li>
+        <li>存储拓扑：支持多盘并行读写</li>
+        <li>数据接口：原生 AXI4-Stream，可直连前端采集或网络数据流</li>
+        <li>可靠性：多级可配置缓冲，超时检测与自动恢复</li>
+        <li>命令支持：NVMe 常用命令集及 Deallocate / TRIM</li>
+        <li>验证：SystemVerilog / UVM 仿真环境与自动化回归用例</li>
+        <li>交付：经多块商用 SSD 验证的网表，或完整 RTL 源码</li>
       </ul>
       <table>
-        <tr><th>测试项与测试场景</th><th class="r">实测验证数据</th></tr>
-        <tr><td>单盘硬件连续写带宽实测</td><td class="r"><b>6.6 GB/s</b>（饱和释放硬件盘速）</td></tr>
-        <tr><td>单盘硬件连续读带宽实测</td><td class="r"><b>7.25 GB/s</b>（逼近 PCIe Gen4 x4 理论极限）</td></tr>
-        <tr><td>商用多盘阵列兼容性验证</td><td class="r"><b>8 块 Samsung 990 PRO SSD</b> 混测全部通过</td></tr>
-        <tr><td>协议标准一致性与回归验证</td><td class="r"><b>160 项验证项 100% 全部通过</b></td></tr>
-        <tr><td>严苛整盘数据完整性长测</td><td class="r"><b>4 TB 连续擦写与回读，逐字节校验 100% 正确</b></td></tr>
+        <tr><th>测试项</th><th class="r">实测结果</th></tr>
+        <tr><td>单盘连续写</td><td class="r"><b>6.6 GB/s</b>（990 PRO 标称写入 6.9 GB/s）</td></tr>
+        <tr><td>单盘连续读</td><td class="r"><b>7.25 GB/s</b>（990 PRO 标称读取 7.45 GB/s）</td></tr>
+        <tr><td>多盘兼容性</td><td class="r"><b>8 块 Samsung 990 PRO</b> 混测全部通过</td></tr>
+        <tr><td>协议一致性与回归</td><td class="r"><b>160 项全部通过</b></td></tr>
+        <tr><td>整盘数据完整性</td><td class="r"><b>4 TB 连续写入与回读，逐字节校验无误</b></td></tr>
       </table>
     </article>
   </div>
@@ -698,44 +712,44 @@ footer h4{color:#fff}footer a{color:#bdb8ad}
 <section class="s alt" id="solutions">
   <div class="wrap reveal">
     <div class="idx">Bus &amp; RF · 总线与射频</div>
-    <h2>高速总线与射频采集工程方案</h2>
+    <h2>高速总线与射频采集方案</h2>
     <p class="lead">从片上 DMA 到 JESD204 射频链路，再到双板级超宽带收发系统。</p>
 
     <article class="card">
-      <h3>AXI4-Stream 到 DDR DMA 高速传输引擎 IP</h3>
-      <div class="value"><b>微架构亮点：</b>超轻量资源占用（仅 537 LUT），支持 14 GB/s 饱和突发读写，具备 4KB 边界自动切分。</div>
+      <h3>AXI4-Stream 到 DDR 的 DMA 引擎 IP</h3>
+      <div class="value"><b>要点：</b>仅占 537 LUT，实测平均读写速率 14 GB/s，自动处理 4 KB 地址边界。</div>
       <ul class="feat">
-        <li>512 位 AXI4-Full 主机架构，经 Versal NoC 互联至 DDR4，工作频率 300 MHz</li>
-        <li>独立全双工读写数据通路，读写流水线并发运行互不干扰</li>
-        <li>硬件实时 4 KB 地址边界自适应切割，符合 AXI 协议规范</li>
-        <li>每个方向最多 8 个 Burst 在途并发，最大化内存吞吐效率</li>
-        <li>内建严格参数合规校验与 AXI 总线错误侦测告警逻辑</li>
-        <li>打包为 Vivado 标准 IP，仅 537 LUT、290 Register</li>
+        <li>512 位 AXI4-Full 主机，经 Versal NoC 连接 DDR4，工作频率 300 MHz</li>
+        <li>读、写数据通路相互独立，可同时运行</li>
+        <li>硬件自动在 4 KB 地址边界切分突发，符合 AXI 协议</li>
+        <li>每个方向最多 8 个突发同时在途</li>
+        <li>内建参数检查与 AXI 总线错误告警</li>
+        <li>打包为 Vivado 标准 IP：537 LUT、290 个寄存器</li>
       </ul>
-      <p style="margin:0"><b>实测验证结果：</b>8 GB DDR4 全空间满负荷灌入并读回，逐拍比对校验；2 轮独立测试各 5 轮全循环全部零错误通过，实测平均读写速率达 <b>14 GB/s</b>。</p>
+      <p style="margin:0"><b>实测结果：</b>8 GB DDR4 全空间写入并读回、逐拍比对；2 轮独立测试、各 5 次全空间循环，全部零错误，平均读写速率 <b>14 GB/s</b>。</p>
     </article>
 
     <article class="card">
-      <h3>JESD204B / JESD204C 射频高速接口集成方案</h3>
+      <h3>JESD204B / JESD204C 射频接口集成</h3>
       <div class="two" style="margin-top:14px">
         <div>
-          <h4 class="sub">ADC 宽带高速接收链路</h4>
+          <h4 class="sub">ADC 宽带接收链路</h4>
           <ul class="feat" style="grid-template-columns:1fr">
-            <li>AD9656 JESD204B 硬件接收端定制集成</li>
-            <li>目标芯片：Kintex UltraScale 硬件平台</li>
-            <li>物理规格：4 Lane 架构，每 Lane 达到 2.4 Gb/s</li>
-            <li>底层特性：快速确定性链路建立与多通道硬同步</li>
-            <li>实体验证：完成板级真实 ADC 高速数据采集闭环验证</li>
+            <li>AD9656 JESD204B 接收端集成</li>
+            <li>平台：Kintex UltraScale</li>
+            <li>4 Lane，每 Lane 2.4 Gb/s</li>
+            <li>确定性链路建立与多通道同步</li>
+            <li>已完成板级真实 ADC 采集闭环验证</li>
           </ul>
         </div>
         <div>
-          <h4 class="sub">DAC 超高速发射链路</h4>
+          <h4 class="sub">DAC 高速发射链路</h4>
           <ul class="feat" style="grid-template-columns:1fr">
-            <li>DAC39RF20 JESD204C 硬件发送端高阶集成</li>
-            <li>目标芯片：AMD Versal 系列硬件平台</li>
-            <li>物理规格：16 Lane 架构，单 Lane 速率高达 22.6875 Gb/s</li>
-            <li>底层特性：GT 复杂时钟调优、链路精准训练与眼图优化</li>
-            <li>实体验证：经高带宽射频频谱仪实测，输出频谱纯净</li>
+            <li>DAC39RF20 JESD204C 发送端集成</li>
+            <li>平台：AMD Versal</li>
+            <li>16 Lane，每 Lane 22.6875 Gb/s</li>
+            <li>GT 时钟调优、链路训练与眼图优化</li>
+            <li>输出频谱已用频谱仪实测验证</li>
           </ul>
         </div>
       </div>
@@ -743,24 +757,24 @@ footer h4{color:#fff}footer a{color:#bdb8ad}
 
     <article class="card">
       <figure class="bimg"><img src="assets/boards/rfsoc-render.webp" alt="验证平台示意渲染" loading="lazy"><figcaption>示意渲染 · 非实物</figcaption></figure>
-      <h3>VU9P + RFSoC 超宽带脉冲发射与采集系统方案</h3>
-      <div class="value"><b>系统级方案：</b>打通 2.4 GSPS 16bit 射频收发、Aurora 4×25G 互联与 9.6 GB/s 实时采集入库全链路。</div>
+      <h3>VU9P + RFSoC 宽带脉冲发射与采集系统</h3>
+      <div class="value"><b>系统方案：</b>2.4 GSPS 16 位射频收发、Aurora 4×25G 板间互联、9.6 GB/s 实时采集写入 DDR，全链路打通。</div>
       <ul class="feat">
         <li>系统架构：Virtex UltraScale+ VU9P 计算卡 + RFSoC ZU47DR 射频直采卡</li>
-        <li>主机接口：PCIe Gen3 x16 高吞吐通道，集成 XDMA 驱动引擎</li>
-        <li>跨板互联：Aurora 64B66B，4×25G 通道捆绑，毫秒级链路自愈重连</li>
-        <li>超宽带射频收发：复数 2.4 GSPS 采样率、16 位高动态范围宽带处理</li>
-        <li>多通道并行合成：8 路 DAC 协同输出，脉冲周期与脉宽在线纳秒级配置</li>
+        <li>主机接口：PCIe Gen3 ×16，集成 XDMA</li>
+        <li>板间互联：Aurora 64B66B，4×25G 通道绑定，链路断开后自动重连</li>
+        <li>宽带射频收发：复数 2.4 GSPS 采样，16 位</li>
+        <li>多通道合成：8 路 DAC 协同输出，脉冲周期与脉宽可在线配置（纳秒级分辨率）</li>
         <li>实时落地：ADC 全速 9.6 GB/s 乒乓写入 DDR，支持上位机全速读回</li>
         <li>超大样本：单波形最大 4 GB 发射加载，单次连续采集上限 8 GB</li>
         <li>上位机套件：波形生成、采集落盘、实时频谱分析及连续流接收软件</li>
       </ul>
       <table>
-        <tr><th>测试项与工况</th><th class="r">物理实测与仿真结果</th></tr>
-        <tr><td>物理板级自环验证（3200 MHz 单音射频）</td><td class="r">脉宽 20 µs、间隔 50 µs 时序吻合；杂散抑制优于 <b>-49 dBc</b></td></tr>
-        <tr><td>全系统级 RTL 仿真回归</td><td class="r">10 组边界与极端工况 <b>100% 收敛通过</b></td></tr>
-        <tr><td>全链路抗丢包压力验证（硬件仿真）</td><td class="r">下行 42 帧逐拍匹配；上行 1061 帧 <b>零丢包</b></td></tr>
-        <tr><td>时序分析与物理收敛</td><td class="r">双板工程时序零违例（Setup/Hold Timing Met）</td></tr>
+        <tr><th>测试项</th><th class="r">实测与仿真结果</th></tr>
+        <tr><td>板级自环（3200 MHz 单音，实测）</td><td class="r">脉宽 20 µs、间隔 50 µs 时序吻合；杂散低于 <b>−49 dBc</b></td></tr>
+        <tr><td>系统级 RTL 仿真回归</td><td class="r">10 组边界工况<b>全部通过</b></td></tr>
+        <tr><td>全链路丢包测试（硬件仿真）</td><td class="r">下行 42 帧逐拍匹配；上行 1061 帧<b>零丢包</b></td></tr>
+        <tr><td>时序收敛</td><td class="r">双板工程时序无违例（Setup / Hold 均满足）</td></tr>
       </table>
     </article>
   </div>
@@ -769,37 +783,37 @@ footer h4{color:#fff}footer a{color:#bdb8ad}
 <section class="s alt" id="license">
   <div class="wrap reveal">
     <div class="idx">Licensing · 授权方式</div>
-    <h2>商业授权合作方式</h2>
-    <p class="lead">灵活务实的商业合作模式，充分降低项目前期评估风险。</p>
+    <h2>授权方式</h2>
+    <p class="lead">先上板评估，再谈授权，降低项目前期风险。</p>
     <div class="two">
       <article class="card lic">
         <h3>网表授权（Netlist License）</h3>
         <ul class="feat" style="grid-template-columns:1fr;margin-top:14px">
-          <li>交付经工业级验证的网表包：DCP、EDIF、黑盒端口模型及门级仿真库</li>
-          <li>无缝嵌入客户现有 FPGA 顶层工程，保密性高，开箱即用</li>
-          <li>适合快速集成投产、无需维护底层逻辑代码的企业客户</li>
+          <li>交付网表包：DCP、EDIF、黑盒端口模型及门级仿真库</li>
+          <li>直接嵌入现有 FPGA 顶层工程，源码不外露</li>
+          <li>适合快速集成投产、不需要维护底层逻辑的团队</li>
           <li><b>支持带时间/节点绑定的评估网表，先免费上板实测，测通再合作</b></li>
         </ul>
       </article>
       <article class="card lic">
         <h3>源码授权（Source RTL License）</h3>
         <ul class="feat" style="grid-template-columns:1fr;margin-top:14px">
-          <li>交付带详尽注释的自研 Verilog / SystemVerilog 纯 RTL 源码</li>
-          <li>随附完备的仿真 Testbench、验证脚本及 Vivado 参考工程</li>
-          <li>适合二次开发、深度定制维护或承担国家级科研攻关的单位</li>
+          <li>交付带详细注释的自研 Verilog / SystemVerilog RTL 源码</li>
+          <li>附仿真 Testbench、验证脚本与 Vivado 参考工程</li>
+          <li>适合二次开发、深度定制或需要长期维护的单位</li>
           <li>交付《用户接口手册》与《硬件集成指导书》</li>
         </ul>
       </article>
     </div>
-    <p class="note">注：支持根据项目需求进行功能裁剪与接口协议定制，商务模式灵活支持项目制与授权制。</p>
+    <p class="note">注：可按项目需求裁剪功能、定制接口协议；支持项目制或授权制合作。</p>
   </div>
 </section>
 
 <section class="s" id="downloads">
   <div class="wrap reveal">
     <div class="idx">Downloads · 资料下载</div>
-    <h2>验证手册与方案资料</h2>
-    <p class="lead">CSA / BP 的 SEU 验证手册可在咨询时索取。在线阅读或保存为 PDF。</p>
+    <h2>方案资料下载</h2>
+    <p class="lead">高速 IP 方案手册提供中英文 PDF。CSA / BP 的 SEU 验证手册可在咨询时索取。</p>
     <div class="svc two-col">
       <a class="card dl" href="FPGA_IP_Licensing_CN.pdf?v=20261124c" target="_blank" rel="noopener"><i class="no">IP</i><h3>高速 FPGA IP 方案手册</h3><p class="tag">100GbE / NVMe / JESD204 / RFSoC · 中文 PDF ↓</p></a>
       <a class="card dl" href="FPGA_IP_Licensing_EN.pdf?v=20261124c" target="_blank" rel="noopener"><i class="no">EN</i><h3>FPGA IP Brochure</h3><p class="tag">English PDF ↓</p></a>
@@ -850,7 +864,7 @@ footer h4{color:#fff}footer a{color:#bdb8ad}
       <details class="qa"><summary>评估网表真的免费吗？</summary><p>是。支持带时间或节点绑定的评估网表，先在你自己的板子上免费实测；达到指标后再谈正式授权，测不通不收费。</p></details>
       <details class="qa"><summary>IP 可以移植到我们用的平台吗？</summary><p>100GbE 协议栈基于 Versal Premium 的 MRMAC 硬核开发，支持移植到其他平台；NVMe 支持 Versal / UltraScale+。具体移植范围在签约前书面确认。</p></details>
       <details class="qa"><summary>网表授权和源码授权怎么选？</summary><p>快速投产、不改动底层选网表；需要二次开发或承担科研攻关选源码，源码随附 Testbench、验证脚本与参考工程。不确定就先用免费评估网表实测。</p></details>
-      <details class="qa"><summary>辐射仿真能代替束流试验吗？</summary><p>不能，也不应代替。仿真用于设计阶段评估与加固方案对比，配合 SEM 板级注入可覆盖大部分验证需求；最终鉴定仍建议束流试验。</p></details>
+      <details class="qa"><summary>辐射仿真能代替束流试验吗？</summary><p>不能，也不应代替。仿真用于设计阶段评估与加固方案对比，配合 SEM 板级注入，可覆盖配置存储器翻转这一主要失效来源；单粒子闩锁（SEL）、单粒子瞬态（SET）和总剂量（TID）不在覆盖范围内，最终鉴定仍建议做束流试验。</p></details>
       <details class="qa"><summary>我们只有算法没有 RTL，能做吗？</summary><p>可以。提供 MATLAB / Python 模型即可，我们完成定点化、RTL 实现与上板验证，交付与模型逐点比对的结果。</p></details>
       <details class="qa"><summary>周期和报价怎么定？</summary><p>梳理需求后书面约定交付物、周期与报价，由技术负责人直接对接，没有中间销售环节。</p></details>
     </div>
@@ -859,8 +873,8 @@ footer h4{color:#fff}footer a{color:#bdb8ad}
 
 <section class="s" id="inquiry">
   <div class="wrap reveal">
-    <div class="idx">Contact · 开启下一次探索</div>
-    <h2>你的下一次实验，从这里开始。</h2>
+    <div class="idx">Contact · 联系我们</div>
+    <h2>说说你的项目。</h2>
     <p class="lead">表单不会上传或保存信息，只生成邮件草稿，由你在邮箱中确认发送。</p>
     <div class="steps four">
       <div class="step"><i>01</i><h3>聊清任务</h3><p>应用场景、信号规模、接口与实验目标。</p></div>
@@ -908,12 +922,12 @@ footer h4{color:#fff}footer a{color:#bdb8ad}
 <footer>
   <div class="wrap">
     <div class="fg">
-      <div><h4>FPGA 信号处理与高速 IP</h4><p>板卡定制、SAR 成像算法上板、抗辐射可靠性评估，以及 100GbE / NVMe / JESD204 / RFSoC 工业级 IP。</p></div>
+      <div><h4>FPGA 信号处理与高速 IP</h4><p>板卡定制、SAR 成像算法上板、抗辐射可靠性评估，以及 100GbE / NVMe / JESD204 / RFSoC 自研高速 IP。</p></div>
       <div><h4>产品与方案</h4><ul><li><a href="#boards">A7 / K7 / V7 板卡</a></li><li><a href="#radiation">在轨辐射仿真</a></li><li><a href="#ip">100GbE / NVMe IP</a></li><li><a href="#solutions">JESD204 / RFSoC</a></li></ul></div>
       <div><h4>技术资源</h4><ul><li><a href="FPGA_IP_Licensing_CN.pdf?v=20261124c" target="_blank" rel="noopener">中文手册 PDF</a></li><li><a href="FPGA_IP_Licensing_EN.pdf?v=20261124c" target="_blank" rel="noopener">English PDF</a></li></ul></div>
       <div><h4>联系</h4><ul><li><a href="#inquiry">商务咨询</a></li><li><a href="#faq">常见问题</a></li><li><a href="#license">授权方式</a></li></ul></div>
     </div>
-    <p class="disc">免责声明：本页列示的性能数据均源自本团队特定硬件配置与真实板级高负荷测试环境，实际性能可能因客户目标平台、系统架构及特定工作负载存在差异。文中引用的第三方芯片型号、商标与工具链归属各自厂商所有。</p>
+    <p class="disc">免责声明：本页性能数据均在本团队特定硬件配置和测试环境下测得，实际性能会因目标平台、系统架构和工作负载不同而有差异。文中提到的第三方芯片型号、商标与工具链归各自厂商所有。</p>
   </div>
 </footer>
 

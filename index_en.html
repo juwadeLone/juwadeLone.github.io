@@ -85,7 +85,8 @@ td.r,th.r{text-align:right}
 form{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:28px;display:grid;grid-template-columns:1fr 1fr;gap:14px}
 label{font-size:13px;font-weight:600;display:flex;flex-direction:column;gap:6px}
 label.full{grid-column:1/-1}
-input,select,textarea{font:inherit;font-weight:400;font-size:14px;padding:10px 12px;border:1px solid var(--border);border-radius:8px;background:#fff;color:var(--text)}
+input,select,textarea{font:inherit;font-weight:400;font-size:14px;padding:10px 12px;border:1px solid var(--border);border-radius:8px;background:#fff;color:var(--text);min-width:0;width:100%}
+.contact>*,form label{min-width:0}
 input:focus,select:focus,textarea:focus{outline:2px solid var(--primary);outline-offset:0;border-color:transparent}
 textarea{min-height:110px;resize:vertical}
 .fnote{grid-column:1/-1;font-size:12.5px;color:var(--muted);margin:0}
@@ -387,6 +388,18 @@ footer h4{color:#fff}footer a{color:#bdb8ad}
 .reveal{opacity:1!important;transform:none!important;filter:none!important}
 @media(max-width:900px){.hero h1{font-size:32px}.chips{grid-template-columns:1fr 1fr 1fr}.kpi{border-bottom:1px solid var(--border)}}
 @media(max-width:560px){.bars div{flex-wrap:wrap}.bars em{white-space:normal}}
+.btn{white-space:nowrap}
+.hero p.devs{font-family:var(--mono);font-size:12.5px;letter-spacing:.01em}
+@media(max-width:900px){.hero-g{grid-template-columns:1fr;gap:32px}}
+@media(max-width:560px){
+ .bar{height:54px}.brand{font-size:16px}.brand span{display:none}
+ .bar-r{gap:8px}.bar .btn{padding:7px 12px;font-size:13px}.lang{padding:4px 8px}
+ .hero{padding:40px 0 40px}.hero h1{font-size:30px}
+ .chips{grid-template-columns:1fr}
+ .chip,.chip+.chip{border-right:0;border-bottom:1px solid var(--border);padding:10px 0;display:flex;align-items:baseline;gap:12px}
+ .chip b{display:inline;font-size:17px;min-width:96px}
+ .finder a{font-size:14px}.finder .fdots{display:none}
+}
 </style>
 </head>
 <body>
@@ -397,14 +410,14 @@ footer h4{color:#fff}footer a{color:#bdb8ad}
     <div class="brand">JuLone Team<span>SIGNAL · HIGH-SPEED SYSTEMS</span></div>
     <div class="bar-r">
       <a class="lang" href="index.html">中文</a>
-      <a class="btn btn-p" href="#inquiry">Contact Us</a>
+      <a class="btn btn-p" href="#inquiry">Contact us</a>
     </div>
   </div>
   <nav class="sec wrap" aria-label="Page sections">
     <ul>
       <li><a href="#services">Services</a></li>
       <li><a href="#radiation">Reliability</a></li>
-      <li><a href="#injection">Fault Injection</a></li>
+      <li><a href="#injection">Fault injection</a></li>
       <li><a href="#boards">Boards</a></li>
       <li><a href="#imaging">Imaging</a></li>
       <li><a href="#ip">High-Speed IP</a></li>
@@ -419,13 +432,13 @@ footer h4{color:#fff}footer a{color:#bdb8ad}
 <section class="hero">
   <div class="wrap hero-g">
     <div>
-      <div class="eyebrow">FPGA Boards · Imaging Algorithms · Radiation Reliability · High-Speed IP</div>
-      <h1>FPGA Signal Processing &amp; High-Speed IP<br><em>Artix-7 / Kintex-7 / Virtex-7 · Versal · RFSoC</em></h1>
-      <p>Custom FPGA boards, on-board deployment of signal-processing algorithms, radiation reliability assessment, and industrial-grade 100GbE / NVMe / JESD204 / RFSoC IP licensing for research institutes and enterprises.</p>
-      <p>SAR imaging is running on Artix-7, Kintex-7 and Virtex-7 boards; high-speed IP covers AMD Versal / RFSoC / UltraScale+.</p>
+      <div class="eyebrow">FPGA boards · SAR imaging on FPGA · Radiation assessment · High-speed IP</div>
+      <h1>From algorithm to board,<br><em>from lab to orbit.</em></h1>
+      <p>Custom FPGA boards, on-board deployment of signal-processing algorithms, radiation reliability assessment, and licensing of our in-house 100GbE / NVMe / JESD204 / RFSoC IP for research institutes and companies.</p>
+      <p class="devs">SAR imaging running on Artix-7 / Kintex-7 / Virtex-7 · High-speed IP on AMD Versal / RFSoC / UltraScale+</p>
       <div class="cta">
-        <a class="btn btn-p" href="#inquiry">Discuss a Project</a>
-        <a class="btn btn-g" href="#services">View Services</a>
+        <a class="btn btn-p" href="#inquiry">Discuss a project</a>
+        <a class="btn btn-g" href="#services">View services</a>
       </div>
       <div class="chips">
         <div class="chip"><b>12,000</b><span>Board-level fault injections</span></div>
@@ -435,7 +448,7 @@ footer h4{color:#fff}footer a{color:#bdb8ad}
     </div>
     <figure class="shot">
       <img src="assets/sar/dubai-no-cfbp.webp" alt="Smartsat-X1 Dubai spaceborne SAR focused image">
-      <figcaption><b>Dubai · Smartsat-X1</b><span>Spaceborne high-squint · NO-CFBP focusing · 2026</span></figcaption>
+      <figcaption><b>Dubai · Smartsat-X1</b><span>Spaceborne high-squint · NO-CFBP focusing · 2025</span></figcaption>
     </figure>
   </div>
 </section>
@@ -444,15 +457,15 @@ footer h4{color:#fff}footer a{color:#bdb8ad}
   <div class="wrap reveal">
     <div class="idx">Services</div>
     <h2>From requirements to running on board.</h2>
-    <p class="lead">Every project is handled directly by the developer. Requirements first, then deliverables and schedule agreed in writing.</p>
+    <p class="lead">Every project is handled directly by our technical lead. Requirements first, then deliverables and schedule agreed in writing.</p>
     <div class="svc">
-      <article class="card"><i class="no">01</i><h3>Custom FPGA Boards &amp; Bring-up</h3><p class="tag">For teams needing dedicated FPGA hardware, or stuck with a board that won't come up.</p>
+      <article class="card"><i class="no">01</i><h3>Custom FPGA boards and bring-up</h3><p class="tag">For teams needing dedicated FPGA hardware, or stuck with a board that won't come up.</p>
         <ul class="feat one"><li>Requirements and device selection (A7 / K7 / V7)</li><li>Schematic and PCB design</li><li>DDR3, Gigabit Ethernet, PCIe, UART bring-up</li><li>Power-on debug and test report</li></ul></article>
-      <article class="card"><i class="no">02</i><h3>Algorithm Deployment on FPGA</h3><p class="tag">You have a MATLAB / Python algorithm and need it running in real time on FPGA.</p>
+      <article class="card"><i class="no">02</i><h3>Algorithm deployment on FPGA</h3><p class="tag">You have a MATLAB / Python algorithm and need it running in real time on FPGA.</p>
         <ul class="feat one"><li>Fixed-point modeling and accuracy evaluation</li><li>RTL implementation and timing closure</li><li>On-board validation, point-by-point match against the model</li><li>Host-side data I/O and control software</li></ul></article>
-      <article class="card"><i class="no">03</i><h3>Compute &amp; High-Speed Interface IP</h3><p class="tag">Ready-to-integrate compute kernels or high-speed networking / storage IP.</p>
+      <article class="card"><i class="no">03</i><h3>Compute and high-speed interface IP</h3><p class="tag">Ready-to-integrate compute kernels or high-speed networking / storage IP.</p>
         <ul class="feat one"><li>FFT, CORDIC, optional ECC / TMR fault-tolerant variants</li><li>100GbE TCP/UDP, NVMe Host, AXI DMA</li><li>JESD204B/C RF link integration</li><li>Netlist or source licensing</li></ul></article>
-      <article class="card hot"><i class="no">04</i><h3>Radiation Reliability Assessment <span class="badge">Featured</span></h3><p class="tag">For spaceborne and airborne projects assessing single-event upsets.</p>
+      <article class="card hot"><i class="no">04</i><h3>Radiation reliability assessment <span class="badge">Featured</span></h3><p class="tag">For spaceborne and airborne projects assessing single-event upsets.</p>
         <ul class="feat one"><li>In-orbit radiation simulation: upset rates, sensitive modules, functional impact</li><li>SEM-based configuration memory fault injection</li><li>TMR, ECC and other hardening designs</li><li>Fault statistics and assessment report</li></ul></article>
     </div>
   </div>
@@ -461,7 +474,7 @@ footer h4{color:#fff}footer a{color:#bdb8ad}
 <section class="s alt" id="radiation">
   <div class="wrap reveal">
     <div class="idx">Radiation Platform · Featured</div>
-    <h2>In-Orbit Radiation Effects Simulation Platform</h2>
+    <h2>In-orbit radiation effects simulation platform</h2>
     <p class="lead">See what radiation will do to your FPGA before launch. Orbit environment → per-bit upset rate → ion strikes on your real Vivado layout → affected module → impact on imaging and other functions.</p>
     <div class="kpis five">
       <div class="kpi"><b>46.2</b><span>Device upsets per day</span></div>
@@ -497,8 +510,8 @@ footer h4{color:#fff}footer a{color:#bdb8ad}
     </div>
     <a href="radiation-lab.html" class="card" style="display:block;text-decoration:none;color:inherit;border-color:var(--accent);background:linear-gradient(135deg,rgba(201,111,59,.08),rgba(154,63,31,.05))">
       <div class="idx" style="margin-bottom:6px">Interactive · Live simulation</div>
-      <h3>The in-orbit radiation effects lab — open it and watch the bits flip</h3>
-      <p class="tag">Real SPENVIS CREME96 LET-spectrum sampling with measured Lee 2014 Weibull cross-sections, rates normalized to platform-validated values. Pick resource, hardening scheme and time warp — live Monte Carlo against the model prediction.</p>
+      <h3>Online simulation lab: watch the bits flip</h3>
+      <p class="tag">Real SPENVIS CREME96 LET-spectrum sampling with measured Weibull cross-sections from published data, rates normalized to platform-validated values. Pick the resource, hardening scheme and time warp, and compare live Monte Carlo results with the model prediction.</p>
       <span class="btn btn-p" style="margin-top:10px;display:inline-block">▶ Open the simulation lab</span>
     </a>
   </div>
@@ -512,13 +525,13 @@ footer h4{color:#fff}footer a{color:#bdb8ad}
     <div class="kpis">
       <div class="kpi"><b>12,000</b><span>Valid board-level injections</span></div>
       <div class="kpi"><b>10</b><span>Design versions tested</span></div>
-      <div class="kpi"><b>15×</b><span>CSA full-TMR sensitive bits reduction</span></div>
-      <div class="kpi"><b>11×</b><span>BP runtime-check reduction</span></div>
+      <div class="kpi"><b>1/15</b><span>CSA sensitive bits with full TMR</span></div>
+      <div class="kpi"><b>1/11</b><span>BP sensitive bits with runtime check</span></div>
     </div>
     <div class="two">
       <article class="card">
         <h3>CSA 2048 × 2048 · Seven hardening schemes</h3>
-        <p class="tag">XC7K325T · 1200 injections per version · equivalent sensitive bits (shorter is better)</p>
+        <p class="tag">XC7K325T · 1,200 injections per version · equivalent sensitive bits (shorter is better)</p>
         <div class="bars" data-max="588206">
           <div data-v="588206"><span>Unprotected baseline W17</span><em>588,206 · baseline</em></div>
           <div data-v="38554" class="best"><span>Full TMR TMR17</span><em>38,554 · ↓15.3×</em></div>
@@ -531,7 +544,7 @@ footer h4{color:#fff}footer a{color:#bdb8ad}
       </article>
       <article class="card">
         <h3>BP 2048 × 2048 · Three reliability configurations</h3>
-        <p class="tag">XC7K325T · 1200 injections per version</p>
+        <p class="tag">XC7K325T · 1,200 injections per version</p>
         <div class="bars" data-max="588206">
           <div data-v="396090"><span>Unprotected baseline V7</span><em>396,090 · baseline</em></div>
           <div data-v="53270"><span>Full TMR T7</span><em>53,270 · ↓7.4×</em></div>
@@ -553,13 +566,14 @@ footer h4{color:#fff}footer a{color:#bdb8ad}
 <section class="s alt" id="boards">
   <div class="wrap reveal">
     <div class="idx">Hardware · Board Platforms</div>
-    <h2>A7, K7 and V7 Board Platforms</h2>
+    <h2>A7, K7 and V7 board platforms</h2>
     <p class="lead">From compact prototypes to very large imaging, chosen by data size and interface needs. Interfaces, memory and devices can be customized.</p>
     <div class="trust">
-      <div><h4>Measured first</h4><p>Every speed and imaging figure on this page is measured on real boards, with the method stated — no theoretical peaks.</p></div>
+      <div><h4>Sourced numbers</h4><p>Measured figures state their test conditions; simulation and model results are labeled separately.</p></div>
       <div><h4>Tested before shipping</h4><p>Each board passes its interface and memory tests before delivery; what is in the box and what is not is written down.</p></div>
       <div><h4>Clear boundaries</h4><p>What ships as source, what as netlist or reference design — settled in writing before we start.</p></div>
     </div>
+    <h4 class="sub">Which one fits</h4>
     <div class="finder">
       <a href="#cases"><span class="fno">1a</span>Prototype a SAR algorithm on a budget<span class="fdots"></span><span class="fto">A7 board</span></a>
       <a href="#injection"><span class="fno">1b</span>Full-size 2048×2048 imaging with hardening evidence<span class="fdots"></span><span class="fto">K7 board</span></a>
@@ -568,13 +582,13 @@ footer h4{color:#fff}footer a{color:#bdb8ad}
 <a href="#solutions"><span class="fno">1e</span>JESD204 RF direct sampling, wideband transceivers<span class="fdots"></span><span class="fto">Bus &amp; RF solutions</span></a>
     </div>
     <div class="svc three">
-      <article class="card"><figure class="bimg"><img src="assets/boards/a7-render.webp" alt="A7 board illustrative render" loading="lazy"><figcaption>Illustrative render</figcaption></figure><i class="no">A7</i><h3>Artix-7 Board</h3><p class="tag">XC7A35T · FGG484-2 · small/medium processing and prototyping</p>
+      <article class="card"><figure class="bimg"><img src="assets/boards/a7-render.webp" alt="A7 board illustrative render" loading="lazy"><figcaption>Illustrative render</figcaption></figure><i class="no">A7</i><h3>Artix-7 board</h3><p class="tag">XC7A35T · FGG484-2 · small/medium processing and prototyping</p>
         <table><tr><td>DDR3</td><td class="r">512 MiB · 16 bit</td></tr><tr><td>Host link</td><td class="r">Ethernet / UDP, UART</td></tr><tr><td>Config</td><td class="r">JTAG · Vivado 2018.3</td></tr></table>
         <div class="evidence"><b>Measured on board:</b> CSA 256×256 imaging, output bit-identical to the fixed-point model · <a href="#cases">case study</a></div></article>
-      <article class="card"><figure class="bimg"><img src="assets/boards/k7-render.webp" alt="K7 board illustrative render" loading="lazy"><figcaption>Illustrative render</figcaption></figure><i class="no">K7</i><h3>Kintex-7 Board</h3><p class="tag">XC7K325T · FFG900-2 · large-scale SAR imaging</p>
+      <article class="card"><figure class="bimg"><img src="assets/boards/k7-render.webp" alt="K7 board illustrative render" loading="lazy"><figcaption>Illustrative render</figcaption></figure><i class="no">K7</i><h3>Kintex-7 board</h3><p class="tag">XC7K325T · FFG900-2 · large-scale SAR imaging</p>
         <table><tr><td>DDR3</td><td class="r">2 GiB · 64 bit</td></tr><tr><td>Host link</td><td class="r">GbE / UDP, UART</td></tr><tr><td>Config</td><td class="r">JTAG · Vivado 2018.3</td></tr></table>
         <div class="evidence"><b>Measured on board:</b> CSA 2048×2048 running; 12,000 fault injections compared bit by bit · <a href="#injection">injection data</a></div></article>
-      <article class="card"><figure class="bimg"><img src="assets/boards/v7-render.webp" alt="V7 board illustrative render" loading="lazy"><figcaption>Illustrative render</figcaption></figure><i class="no">V7</i><h3>Virtex-7 Board</h3><p class="tag">XC7VX690T · FFG1927-2 · very large imaging</p>
+      <article class="card"><figure class="bimg"><img src="assets/boards/v7-render.webp" alt="V7 board illustrative render" loading="lazy"><figcaption>Illustrative render</figcaption></figure><i class="no">V7</i><h3>Virtex-7 board</h3><p class="tag">XC7VX690T · FFG1927-2 · very large imaging</p>
         <table><tr><td>DDR3</td><td class="r">2 × 4 GiB · 2 × 64 bit</td></tr><tr><td>Host link</td><td class="r">PCIe Gen2 ×8</td></tr><tr><td>Auxiliary</td><td class="r">GbE, JTAG</td></tr></table>
         <div class="evidence"><b>Measured on board:</b> CSA 4096×4096 large-scale imaging over PCIe Gen2 ×8 · <a href="#cases">case study</a></div></article>
     </div>
@@ -606,12 +620,12 @@ footer h4{color:#fff}footer a{color:#bdb8ad}
       <article class="card"><h3>CSA · Chirp Scaling</h3><p class="tag">Frequency-domain phase compensation for migration correction and focusing, built around FFTs, complex multiplies and external memory scheduling.</p>
         <ol class="steps-ol"><li>Azimuth FFT into range-Doppler domain</li><li>Chirp scaling phase compensation</li><li>Range FFT, compression, migration correction, IFFT</li><li>Azimuth compression and residual phase, complex image out</li></ol>
         <p class="note">Fixed-point CSA implemented at 256², 2048² and 4096².</p></article>
-      <article class="card"><h3>BP · Back-Projection</h3><p class="tag">Computes slant range per pixel from the trajectory, samples and phase-corrects echoes, and accumulates coherently along the aperture.</p>
+      <article class="card"><h3>BP · Back-projection</h3><p class="tag">Computes slant range per pixel from the trajectory, samples and phase-corrects echoes, and accumulates coherently along the aperture.</p>
         <ol class="steps-ol"><li>Range compression</li><li>Pixel–pulse pairing, slant range</li><li>Interpolation and phase compensation</li><li>Coherent accumulation along the aperture</li></ol>
         <p class="note">Implemented at 2048², with unprotected / TMR / runtime-check configurations.</p></article>
-      <article class="card"><h3>FFT · Streaming Transform</h3><p class="tag">1024-point, 4-way, 10-stage parallel SDF FFT in pure SystemVerilog RTL.</p>
+      <article class="card"><h3>FFT · Streaming transform</h3><p class="tag">1024-point, 4-way, 10-stage parallel SDF FFT in pure SystemVerilog RTL.</p>
         <table><tr><td>Protection</td><td class="r">None / ECC / TMR</td></tr><tr><td>Clock constraint</td><td class="r">125 MHz · Vivado 2022.1</td></tr></table></article>
-      <article class="card"><h3>CORDIC · Phase to Sine</h3><p class="tag">Fully unrolled pipelined rotation CORDIC: 12-bit phase → 12-bit sine, 13 iterations.</p>
+      <article class="card"><h3>CORDIC · Phase to sine</h3><p class="tag">Fully unrolled pipelined rotation CORDIC: 12-bit phase → 12-bit sine, 13 iterations.</p>
         <table><tr><td>Internal X/Y</td><td class="r">19 bit, no DSP</td></tr><tr><td>Latency</td><td class="r">15 CE cycles (RTL)</td></tr></table></article>
     </div>
   </div>
@@ -640,56 +654,56 @@ footer h4{color:#fff}footer a{color:#bdb8ad}
 <section class="s" id="ip">
   <div class="wrap reveal">
     <div class="idx">High-Speed IP Cores</div>
-    <h2>Flagship High-Performance FPGA IP Cores</h2>
-    <p class="lead">Fully in-house RTL, stress-tested on real hardware, delivered as netlist or complete source.</p>
+    <h2>In-house high-speed FPGA IP</h2>
+    <p class="lead">All RTL developed in-house, stress-tested on real hardware, delivered as netlist or complete source.</p>
 
     <article class="card">
       <figure class="bimg"><img src="assets/boards/100gbe-render.webp" alt="validation platform illustrative render" loading="lazy"><figcaption>Illustrative render</figcaption></figure>
-      <h3>100GbE TCP/UDP Full-Hardware Protocol Stack IP</h3>
-      <p class="tag">All-RTL line-rate processing completely offloading host CPU overhead with nanosecond-level latency</p>
-      <div class="value"><b>Application Value:</b> Engineered for AI cluster interconnects, ultra-low latency algorithmic trading, and line-rate network monitoring. Delivers zero-CPU footprint and deterministic microsecond forwarding.</div>
+      <h3>100GbE TCP/UDP full-hardware protocol stack IP</h3>
+      <p class="tag">TCP/UDP handled entirely in hardware, with no CPU involvement.</p>
+      <div class="value"><b>Use cases:</b> AI cluster interconnects, line-rate data-center traffic capture, and devices where the FPGA sends and receives TCP data directly.</div>
       <ul class="feat">
-        <li>Target platform: AMD Versal Premium (integrated MRMAC; portable to other SerDes platforms)</li>
-        <li>Full hardware pipeline: TCP/UDP/IPv4 entirely handled in RTL logic with 0% CPU consumption</li>
-        <li>Independent multi-session engine: 16 concurrent TCP sessions (scalable), non-blocking architecture</li>
-        <li>Dual-mode operation: Complete support for both Server and Client connection modes</li>
-        <li>Comprehensive protocol suite: VLAN, Jumbo frames, ARP, ICMP, IGMP multicast, 802.3x PAUSE</li>
-        <li>Industrial-grade reliability: Window scaling, timestamps, SACK, fast retransmit, SYN cookie anti-attack</li>
-        <li>Seamless interface: Standard AXI4-Stream user interface with complete multi-channel examples</li>
-        <li>Delivery formats: Hardware-validated Netlist or fully commented pure RTL source code</li>
+        <li>Target platform: AMD Versal Premium (uses the MRMAC hard block; portable to other platforms)</li>
+        <li>Full hardware pipeline: TCP/UDP/IPv4 handled entirely in RTL, no CPU load</li>
+        <li>Multiple sessions: 16 concurrent TCP sessions (scalable), sessions do not block each other</li>
+        <li>Server and client modes</li>
+        <li>Protocols: VLAN, jumbo frames, ARP, ICMP, IGMP multicast, 802.3x PAUSE</li>
+        <li>Reliability: window scaling, timestamps, SACK, fast retransmit, SYN cookies</li>
+        <li>Interface: standard AXI4-Stream user interface with multi-channel reference examples</li>
+        <li>Delivery: hardware-tested netlist or complete, commented RTL source</li>
       </ul>
       <table>
-        <tr><th>Benchmark &amp; Test Condition</th><th class="r">Verified Performance Result</th></tr>
-        <tr><td>TCP Line-Rate Transmit (On-board hardware, MTU 9000)</td><td class="r"><b>98.9 Gb/s</b> (Physical wire-speed achieved)</td></tr>
-        <tr><td>TCP Hardware Receive (On-board hardware, MTU 9000)</td><td class="r"><b>74.0 Gb/s</b> (Ultra-high throughput)</td></tr>
-        <tr><td>Simultaneous Full-Duplex TX &amp; RX (On-board hardware)</td><td class="r"><b>99.6 Gb/s combined</b> (Saturated bi-directional)</td></tr>
-        <tr><td>60-Minute Mixed-Traffic Stress Soak Test</td><td class="r"><b>Zero data errors, zero drops</b> (<b>39.8 TB</b> TCP transferred)</td></tr>
+        <tr><th>Test</th><th class="r">Measured on hardware</th></tr>
+        <tr><td>TCP transmit (MTU 9000)</td><td class="r"><b>98.9 Gb/s</b> (close to 100GbE line rate)</td></tr>
+        <tr><td>TCP receive (MTU 9000)</td><td class="r"><b>74.0 Gb/s</b></td></tr>
+        <tr><td>Full duplex, TX and RX at once</td><td class="r"><b>About 50 Gb/s each way</b> (99.6 Gb/s combined)</td></tr>
+        <tr><td>60-minute mixed-traffic soak at full load</td><td class="r"><b>Zero drops, zero errors</b>, <b>39.8 TB</b> transferred</td></tr>
       </table>
-      <p class="note">Note: Results verified on AMD Versal Premium evaluation platform with physical optical transceivers.</p>
+      <p class="note">Note: Measured on an AMD Versal Premium platform over physical optical transceivers.</p>
     </article>
 
     <article class="card" id="nvme">
       <figure class="bimg"><img src="assets/boards/nvme-render.webp" alt="validation platform illustrative render" loading="lazy"><figcaption>Illustrative render</figcaption></figure>
-      <h3>NVMe Host High-Performance Controller IP</h3>
-      <p class="tag">Native FPGA NVMe host controller removing host PC bottlenecks in high-speed data recording &amp; AI ingestion</p>
-      <div class="value"><b>Application Value:</b> Tailored for lossless radar data logging, ultra-fast machine vision capture, and NVMe-over-Fabrics acceleration nodes. Directly controls NVMe SSD arrays without industrial PC intervention.</div>
+      <h3>NVMe host controller IP</h3>
+      <p class="tag">Native FPGA NVMe host controller that reads and writes SSDs directly, without a CPU or host PC.</p>
+      <div class="value"><b>Use cases:</b> lossless wideband radar recording, high-speed vision capture, and NVMe-over-Fabrics storage nodes.</div>
       <ul class="feat">
         <li>Target platforms: AMD Versal Premium, Virtex/Kintex UltraScale+</li>
-        <li>Host interface: PCIe Gen4 (16 GT/s) x4 delivering exceptional storage bandwidth</li>
-        <li>Storage topology: Multi-drive concurrent read/write and deep hardware pipeline dispatch</li>
-        <li>Direct streaming: Native AXI4-Stream host interface bridging high-speed sensors to flash</li>
-        <li>High-reliability design: Multi-level configurable buffers with automated timeout recovery</li>
-        <li>Comprehensive command set: Full NVMe compliance with native Deallocate / TRIM support</li>
-        <li>Rigorous verification: Automated regression testbench built with SystemVerilog/UVM</li>
-        <li>Delivery formats: Hardware-tested netlist package or fully maintainable RTL source code</li>
+        <li>Host interface: PCIe Gen4 (16 GT/s) ×4</li>
+        <li>Storage topology: parallel reads and writes across multiple drives</li>
+        <li>Data interface: native AXI4-Stream, connects directly to a front end or network stream</li>
+        <li>Reliability: multi-level configurable buffers, timeout detection and automatic recovery</li>
+        <li>Commands: common NVMe command set plus Deallocate / TRIM</li>
+        <li>Verification: SystemVerilog / UVM environment with automated regression</li>
+        <li>Delivery: netlist tested on multiple commercial SSDs, or complete RTL source</li>
       </ul>
       <table>
-        <tr><th>Benchmark &amp; Test Condition</th><th class="r">Verified Performance Result</th></tr>
-        <tr><td>Single-Drive Sequential Hardware Write</td><td class="r"><b>6.6 GB/s</b> (Unlocking flash performance limit)</td></tr>
-        <tr><td>Single-Drive Sequential Hardware Read</td><td class="r"><b>7.25 GB/s</b> (Approaching theoretical Gen4 x4 limit)</td></tr>
-        <tr><td>Multi-SSD Compatibility Validation</td><td class="r"><b>8x Samsung 990 PRO SSDs</b> 100% verified</td></tr>
-        <tr><td>Protocol Conformance &amp; Regression Test Suite</td><td class="r"><b>160 / 160 verification items passed</b></td></tr>
-        <tr><td>Full-Capacity Stress Data Integrity Test</td><td class="r"><b>4 TB continuous read/write, byte-by-byte match</b></td></tr>
+        <tr><th>Test</th><th class="r">Measured result</th></tr>
+        <tr><td>Single-drive sequential write</td><td class="r"><b>6.6 GB/s</b> (990 PRO rated write: 6.9 GB/s)</td></tr>
+        <tr><td>Single-drive sequential read</td><td class="r"><b>7.25 GB/s</b> (990 PRO rated read: 7.45 GB/s)</td></tr>
+        <tr><td>Multi-drive compatibility</td><td class="r"><b>8× Samsung 990 PRO</b>, all passed</td></tr>
+        <tr><td>Protocol conformance and regression</td><td class="r"><b>160 / 160 items passed</b></td></tr>
+        <tr><td>Full-drive data integrity</td><td class="r"><b>4 TB written and read back, byte-for-byte match</b></td></tr>
       </table>
     </article>
   </div>
@@ -698,44 +712,44 @@ footer h4{color:#fff}footer a{color:#bdb8ad}
 <section class="s alt" id="solutions">
   <div class="wrap reveal">
     <div class="idx">Bus &amp; RF</div>
-    <h2>High-Speed Bus &amp; RF Data Acquisition Solutions</h2>
+    <h2>High-speed bus and RF acquisition solutions</h2>
     <p class="lead">From on-chip DMA to JESD204 RF links and dual-board ultra-wideband transceiver systems.</p>
 
     <article class="card">
-      <h3>AXI4-Stream to DDR DMA High-Speed Engine IP</h3>
-      <div class="value"><b>Architecture Highlight:</b> Ultra-compact footprint (537 LUTs), sustained 14 GB/s burst transfer, automatic 4KB boundary splitting.</div>
+      <h3>AXI4-Stream to DDR DMA engine IP</h3>
+      <div class="value"><b>Highlights:</b> 537 LUTs, 14 GB/s measured average read/write rate, automatic 4 KB boundary handling.</div>
       <ul class="feat">
         <li>512-bit AXI4-Full master through the Versal NoC to DDR4 at 300 MHz</li>
-        <li>Independent full-duplex TX/RX datapaths operating concurrently without stalls</li>
-        <li>Hardware 4 KB address boundary splitting conforming strictly to AXI protocol</li>
-        <li>Up to 8 outstanding bursts per direction maximizing DDR efficiency</li>
-        <li>Built-in parameter checking and AXI bus error detection/reporting</li>
-        <li>Ready-to-use Vivado IP: 537 LUTs, 290 Registers</li>
+        <li>Independent read and write datapaths that run at the same time</li>
+        <li>Bursts split at 4 KB address boundaries in hardware, per the AXI spec</li>
+        <li>Up to 8 outstanding bursts per direction</li>
+        <li>Built-in parameter checks and AXI bus error reporting</li>
+        <li>Packaged as a standard Vivado IP: 537 LUTs, 290 registers</li>
       </ul>
-      <p style="margin:0"><b>Hardware Verification Result:</b> Continuous 8 GB DDR4 full-memory write-and-readback validation; 2 sessions of 5 full cycles all passed with zero errors, averaging sustained <b>14 GB/s</b> throughput.</p>
+      <p style="margin:0"><b>Measured result:</b> all 8 GB of DDR4 written and read back with beat-by-beat comparison; 2 independent sessions of 5 full passes each, zero errors, <b>14 GB/s</b> average read/write rate.</p>
     </article>
 
     <article class="card">
-      <h3>JESD204B / JESD204C High-Speed RF Transceiver Integration</h3>
+      <h3>JESD204B / JESD204C RF interface integration</h3>
       <div class="two" style="margin-top:14px">
         <div>
-          <h4 class="sub">ADC Wideband Receiver Integration</h4>
+          <h4 class="sub">ADC wideband receive link</h4>
           <ul class="feat" style="grid-template-columns:1fr">
-            <li>AD9656 JESD204B hardware receiver integration</li>
-            <li>Target platform: Kintex UltraScale hardware family</li>
-            <li>Physical spec: 4 Lanes at 2.4 Gb/s per lane</li>
-            <li>Core features: Deterministic link setup &amp; multi-channel sync</li>
-            <li>Hardware validation: Closed-loop board-level ADC capture verified</li>
+            <li>AD9656 JESD204B receiver integration</li>
+            <li>Platform: Kintex UltraScale</li>
+            <li>4 lanes at 2.4 Gb/s per lane</li>
+            <li>Deterministic link setup and multi-channel sync</li>
+            <li>Closed-loop capture verified with a real ADC on the board</li>
           </ul>
         </div>
         <div>
-          <h4 class="sub">DAC Ultra-Wideband Transmitter Integration</h4>
+          <h4 class="sub">DAC high-speed transmit link</h4>
           <ul class="feat" style="grid-template-columns:1fr">
             <li>DAC39RF20 JESD204C transmitter integration</li>
-            <li>Target platform: AMD Versal Premium series</li>
-            <li>Physical spec: 16 Lanes at 22.6875 Gb/s per lane</li>
-            <li>Core features: Precision GT tuning, training &amp; eye-diagram optimization</li>
-            <li>Hardware validation: RF spectral purity verified via high-bandwidth spectrum analyzer</li>
+            <li>Platform: AMD Versal</li>
+            <li>16 lanes at 22.6875 Gb/s per lane</li>
+            <li>GT clock tuning, link training and eye optimization</li>
+            <li>Output spectrum verified with a spectrum analyzer</li>
           </ul>
         </div>
       </div>
@@ -743,24 +757,24 @@ footer h4{color:#fff}footer a{color:#bdb8ad}
 
     <article class="card">
       <figure class="bimg"><img src="assets/boards/rfsoc-render.webp" alt="validation platform illustrative render" loading="lazy"><figcaption>Illustrative render</figcaption></figure>
-      <h3>VU9P + RFSoC Wideband Pulse Generation &amp; Capture System</h3>
-      <div class="value"><b>Turnkey System Solution:</b> Seamless pipeline combining 2.4 GSPS 16-bit RF transceiver, 4×25G Aurora inter-board link, and 9.6 GB/s DDR capture.</div>
+      <h3>VU9P + RFSoC wideband pulse generation and capture system</h3>
+      <div class="value"><b>System solution:</b> 2.4 GSPS 16-bit RF transmit and receive, a 4×25G Aurora link between boards, and 9.6 GB/s real-time capture into DDR, working end to end.</div>
       <ul class="feat">
         <li>Architecture: Virtex UltraScale+ VU9P acceleration card + RFSoC ZU47DR direct RF sampling</li>
         <li>Host interface: PCIe Gen3 x16 with XDMA engine</li>
-        <li>Inter-board link: Aurora 64B66B over 4×25G bonded lanes with fast auto-recovery</li>
-        <li>Ultra-wideband RF: Complex 2.4 GSPS sampling, 16-bit high-dynamic-range processing</li>
-        <li>Multi-channel synthesis: 8 synchronized DAC channels with runtime nanosecond pulse configuration</li>
+        <li>Inter-board link: Aurora 64B66B over 4×25G bonded lanes, reconnects automatically after a drop</li>
+        <li>Wideband RF: complex 2.4 GSPS sampling, 16 bit</li>
+        <li>Multi-channel synthesis: 8 synchronized DAC channels; pulse period and width configurable at run time (nanosecond resolution)</li>
         <li>Real-time capture: ADC streaming at 9.6 GB/s with ping-pong DDR buffering and host readback</li>
         <li>Massive sample memory: Single waveform up to 4 GB, single capture session up to 8 GB</li>
         <li>Host suite: Tools for pulse generation, sample capture, FFT analysis, and streaming</li>
       </ul>
       <table>
-        <tr><th>Benchmark Scenario &amp; Operating Point</th><th class="r">Hardware Measurement &amp; Simulation Result</th></tr>
-        <tr><td>Hardware RF Loopback (3200 MHz Single Tone)</td><td class="r">20 µs pulse &amp; 50 µs spacing matched; top spur suppression &gt; <b>-49 dBc</b></td></tr>
-        <tr><td>Full-System RTL Simulation Regression</td><td class="r"><b>10/10</b> extreme corner cases passed</td></tr>
-        <tr><td>Zero-Data-Loss Stress Test (Hardware Emulation)</td><td class="r">Downlink 42 frames beat-accurate; uplink 1061 frames <b>zero drop</b></td></tr>
-        <tr><td>Timing Closure &amp; Physical Routing</td><td class="r">Zero-violation timing closure across both large boards</td></tr>
+        <tr><th>Test</th><th class="r">Measured and simulated results</th></tr>
+        <tr><td>Board loopback (3200 MHz single tone, measured)</td><td class="r">20 µs pulse and 50 µs spacing matched; spurs below <b>−49 dBc</b></td></tr>
+        <tr><td>System-level RTL simulation regression</td><td class="r"><b>10 / 10</b> corner cases passed</td></tr>
+        <tr><td>End-to-end loss test (hardware emulation)</td><td class="r">Downlink 42 frames beat-accurate; uplink 1,061 frames, <b>zero drops</b></td></tr>
+        <tr><td>Timing closure</td><td class="r">No timing violations on either board (setup and hold met)</td></tr>
       </table>
     </article>
   </div>
@@ -769,39 +783,39 @@ footer h4{color:#fff}footer a{color:#bdb8ad}
 <section class="s alt" id="license">
   <div class="wrap reveal">
     <div class="idx">Licensing</div>
-    <h2>Commercial Licensing Models</h2>
-    <p class="lead">Pragmatic, risk-mitigated licensing models to streamline your project evaluation.</p>
+    <h2>Licensing</h2>
+    <p class="lead">Evaluate on your board first, then license. Less risk at the start of a project.</p>
     <div class="two">
       <article class="card lic">
-        <h3>Netlist License</h3>
+        <h3>Netlist license</h3>
         <ul class="feat" style="grid-template-columns:1fr;margin-top:14px">
-          <li>Validated DCP, EDIF, black-box wrappers and gate-level simulation models</li>
-          <li>Integrates into existing FPGA projects with zero source-code overhead</li>
-          <li>Ideal for equipment manufacturers focused on rapid time-to-market</li>
-          <li><b>Node/time-limited evaluation netlists for zero-risk on-board evaluation before commitment</b></li>
+          <li>Netlist package: DCP, EDIF, black-box port models and gate-level simulation libraries</li>
+          <li>Drops into your existing FPGA top level; source stays private</li>
+          <li>Suits teams that want fast integration without maintaining the internals</li>
+          <li><b>Time- or node-locked evaluation netlists: test free on your board, then decide</b></li>
         </ul>
       </article>
       <article class="card lic">
-        <h3>Source RTL License</h3>
+        <h3>Source RTL license</h3>
         <ul class="feat" style="grid-template-columns:1fr;margin-top:14px">
-          <li>Fully synthesizable, cleanly structured, heavily commented Verilog / SystemVerilog RTL</li>
-          <li>Full simulation testbenches, test cases and ready-to-run Vivado reference designs</li>
-          <li>Ideal for clients requiring full visibility, long-term maintenance or secondary development</li>
-          <li>Complete User Interface Guides and Hardware Integration Handbooks</li>
+          <li>Commented Verilog / SystemVerilog RTL, developed in-house</li>
+          <li>Simulation testbenches, verification scripts and Vivado reference projects</li>
+          <li>Suits teams that need further development, deep customization or long-term maintenance</li>
+          <li>User interface guide and hardware integration guide included</li>
         </ul>
       </article>
     </div>
-    <p class="note">Note: Custom feature tailoring and protocol adaptations are supported under flexible project/license agreements.</p>
+    <p class="note">Note: features can be trimmed and interfaces customized per project; we work on a project or license basis.</p>
   </div>
 </section>
 
 <section class="s" id="downloads">
   <div class="wrap reveal">
     <div class="idx">Downloads</div>
-    <h2>Validation Handbooks &amp; Brochures</h2>
-    <p class="lead">CSA / BP SEU validation handbooks are available on request. Read online or save as PDF.</p>
+    <h2>Brochures</h2>
+    <p class="lead">The high-speed IP brochure is available as an English or Chinese PDF. CSA / BP SEU validation handbooks are available on request.</p>
     <div class="svc two-col">
-      <a class="card dl" href="FPGA_IP_Licensing_EN.pdf?v=20261124c" target="_blank" rel="noopener"><i class="no">IP</i><h3>High-Speed FPGA IP Brochure</h3><p class="tag">100GbE / NVMe / JESD204 / RFSoC · English PDF ↓</p></a>
+      <a class="card dl" href="FPGA_IP_Licensing_EN.pdf?v=20261124c" target="_blank" rel="noopener"><i class="no">IP</i><h3>High-speed FPGA IP brochure</h3><p class="tag">100GbE / NVMe / JESD204 / RFSoC · English PDF ↓</p></a>
       <a class="card dl" href="FPGA_IP_Licensing_CN.pdf?v=20261124c" target="_blank" rel="noopener"><i class="no">CN</i><h3>中文方案手册</h3><p class="tag">Chinese PDF ↓</p></a>
     </div>
   </div>
@@ -847,12 +861,12 @@ footer h4{color:#fff}footer a{color:#bdb8ad}
     <div class="idx">FAQ</div>
     <h2>Fair questions, before you sign anything.</h2>
     <div class="faq">
-      <details class="qa"><summary>Is the evaluation netlist really free?</summary><p>Yes. Evaluation netlists are time- or node-locked — you test on your own board first, at no cost. A paid license only comes after it meets your targets.</p></details>
+      <details class="qa"><summary>Is the evaluation netlist really free?</summary><p>Yes. Evaluation netlists are time- or node-locked, so you test on your own board first, at no cost. A paid license only comes after it meets your targets.</p></details>
       <details class="qa"><summary>Can the IP be ported to our platform?</summary><p>The 100GbE stack targets Versal Premium's MRMAC hard block and is portable; NVMe supports Versal / UltraScale+. The exact porting scope is confirmed in writing before signing.</p></details>
-      <details class="qa"><summary>Netlist license or source license?</summary><p>Pick netlist for fast integration without touching the internals; pick source RTL for further development or research programs — it ships with testbenches, scripts and a reference project.</p></details>
-      <details class="qa"><summary>Can simulation replace beam testing?</summary><p>No — and it shouldn't. Simulation covers design-stage assessment and hardening trade-offs; with SEM board-level injection it covers most verification needs. Final qualification still calls for beam time.</p></details>
-      <details class="qa"><summary>We only have an algorithm, no RTL. Can you still help?</summary><p>Yes. A MATLAB / Python model is enough — we handle fixed-point conversion, RTL implementation and on-board verification with point-by-point comparison against your model.</p></details>
-      <details class="qa"><summary>How are schedule and pricing decided?</summary><p>After scoping, deliverables, timeline and pricing are agreed in writing. You deal directly with the technical lead — no sales layer in between.</p></details>
+      <details class="qa"><summary>Netlist license or source license?</summary><p>Pick netlist for fast integration without touching the internals. Pick source RTL for further development or research programs; it ships with testbenches, scripts and a reference project.</p></details>
+      <details class="qa"><summary>Can simulation replace beam testing?</summary><p>No, and it shouldn't. Simulation covers design-stage assessment and hardening trade-offs. Together with SEM board-level injection it covers configuration-memory upsets, the main failure source; single-event latch-up (SEL), single-event transients (SET) and total ionizing dose (TID) are out of scope. Final qualification still calls for beam time.</p></details>
+      <details class="qa"><summary>We only have an algorithm, no RTL. Can you still help?</summary><p>Yes. A MATLAB / Python model is enough. We handle fixed-point conversion, RTL implementation and on-board verification with point-by-point comparison against your model.</p></details>
+      <details class="qa"><summary>How are schedule and pricing decided?</summary><p>After scoping, deliverables, timeline and pricing are agreed in writing. You deal directly with the technical lead, with no sales layer in between.</p></details>
     </div>
   </div>
 </section>
@@ -860,7 +874,7 @@ footer h4{color:#fff}footer a{color:#bdb8ad}
 <section class="s" id="inquiry">
   <div class="wrap reveal">
     <div class="idx">Contact</div>
-    <h2>Your next experiment starts here.</h2>
+    <h2>Tell us about your project.</h2>
     <p class="lead">The form uploads and stores nothing. It creates an email draft that you send from your own mailbox.</p>
     <div class="steps four">
       <div class="step"><i>01</i><h3>Clarify the task</h3><p>Application, signal scale, interfaces and experiment goals.</p></div>
@@ -871,7 +885,7 @@ footer h4{color:#fff}footer a{color:#bdb8ad}
     <div class="contact" style="margin-top:28px">
       <div>
         <div class="who">
-          <h3>Project Inquiries &amp; Business Contact</h3>
+          <h3>Project inquiries</h3>
           <p class="role">Custom boards · SAR algorithms on FPGA · Radiation assessment · 100GbE / NVMe / JESD204 / RFSoC IP</p>
           <p><b>Technical Lead:</b> JuLone</p>
           <p><b>Email:</b> <a href="mailto:zhuao1906233797@gmail.com" style="color:var(--accent)">zhuao1906233797@gmail.com</a></p>
@@ -894,8 +908,8 @@ footer h4{color:#fff}footer a{color:#bdb8ad}
           <option>Custom / not sure yet</option></select></label>
         <label class="full">Requirements<textarea name="msg" placeholder="Application, target platform, data size, performance targets, schedule…"></textarea></label>
         <div class="full" style="grid-column:1/-1;display:flex;gap:10px;flex-wrap:wrap">
-          <button class="btn btn-p" type="submit">Create Email</button>
-          <button class="btn" type="button" id="cp" style="border-color:var(--border)">Copy Text</button>
+          <button class="btn btn-p" type="submit">Create email</button>
+          <button class="btn" type="button" id="cp" style="border-color:var(--border)">Copy text</button>
         </div>
         <p class="fnote" id="st"></p>
       </form>
@@ -907,12 +921,12 @@ footer h4{color:#fff}footer a{color:#bdb8ad}
 <footer>
   <div class="wrap">
     <div class="fg">
-      <div><h4>FPGA Signal Processing &amp; High-Speed IP</h4><p>Custom boards, SAR imaging on FPGA, radiation reliability assessment, and industrial-grade 100GbE / NVMe / JESD204 / RFSoC IP.</p></div>
-      <div><h4>Products</h4><ul><li><a href="#boards">A7 / K7 / V7 Boards</a></li><li><a href="#radiation">Radiation Simulation</a></li><li><a href="#ip">100GbE / NVMe IP</a></li><li><a href="#solutions">JESD204 / RFSoC</a></li></ul></div>
+      <div><h4>FPGA Signal Processing &amp; High-Speed IP</h4><p>Custom boards, SAR imaging on FPGA, radiation reliability assessment, and in-house 100GbE / NVMe / JESD204 / RFSoC IP.</p></div>
+      <div><h4>Products</h4><ul><li><a href="#boards">A7 / K7 / V7 boards</a></li><li><a href="#radiation">Radiation simulation</a></li><li><a href="#ip">100GbE / NVMe IP</a></li><li><a href="#solutions">JESD204 / RFSoC</a></li></ul></div>
       <div><h4>Resources</h4><ul><li><a href="FPGA_IP_Licensing_EN.pdf?v=20261124c" target="_blank" rel="noopener">English PDF</a></li><li><a href="FPGA_IP_Licensing_CN.pdf?v=20261124c" target="_blank" rel="noopener">中文手册 PDF</a></li></ul></div>
       <div><h4>Contact</h4><ul><li><a href="#inquiry">Inquiries</a></li><li><a href="#faq">FAQ</a></li><li><a href="#license">Licensing</a></li></ul></div>
     </div>
-    <p class="disc">Disclaimer: All performance benchmarks reflect empirical results achieved in our specific hardware configurations and stress-test environments. Actual performance may vary depending on target FPGA silicon, board layout and application workload. Third-party trademarks and tools belong to their respective owners.</p>
+    <p class="disc">Disclaimer: performance figures were measured on our specific hardware configurations and test setups. Actual performance may vary depending on target FPGA silicon, board layout and application workload. Third-party trademarks and tools belong to their respective owners.</p>
   </div>
 </footer>
 
