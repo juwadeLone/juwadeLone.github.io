@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Explore an interactive Gingerbread Village with glowing cottages, falling snow, hidden holiday treats, the Droid Express train, and music-box chimes.">
+  <title>Gingerbread Village</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="candy-ribbon" aria-hidden="true"></div>
+
+  <div class="village-app">
+    <header class="village-header">
+      <div class="brand-group">
+        <a class="back-link" href="../index_en.html" aria-label="Back to JuLone Team main site">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M10.5 3.5L5.5 8L10.5 12.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span>Main Site</span>
+        </a>
+        <div class="title-lockup">
+          <svg class="brand-icon" width="28" height="28" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <path d="M4 15L16 5L28 15V27C28 28.1 27.1 29 26 29H6C4.9 29 4 28.1 4 27V15Z" fill="#B86B35" stroke="#FFF7EE" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M2.5 15.5L16 4.5L29.5 15.5" stroke="#FFF9F2" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            <rect x="13" y="19" width="6" height="10" rx="3" fill="#5A2D18" stroke="#FFF7EE" stroke-width="1.5"/>
+            <circle cx="16" cy="12" r="2.2" fill="#FFCF70"/>
+          </svg>
+          <div>
+            <h1 class="village-title">Gingerbread Village</h1>
+          </div>
+        </div>
+      </div>
+
+      <div class="hud-top-controls" role="region" aria-label="Atmosphere and sound controls">
+        <div class="hud-card mode-group" role="group" aria-label="Time and weather mode">
+          <button type="button" class="mode-btn" data-mode="day" aria-pressed="false">Day</button>
+          <button type="button" class="mode-btn is-active" data-mode="night" aria-pressed="true">Night</button>
+          <button type="button" class="mode-btn" data-mode="blizzard" aria-pressed="false">Blizzard</button>
+        </div>
+
+        <label class="hud-card snow-control" for="snowfall-slider">
+          <svg class="hud-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M12 2V22M4.93 6.5L19.07 17.5M19.07 6.5L4.93 17.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <span class="control-label">Snow</span>
+          <input id="snowfall-slider" type="range" min="0" max="100" value="45" aria-label="Snowfall intensity">
+          <span id="snowfall-value" class="snow-value">45%</span>
+        </label>
+
+        <div class="hud-status-pair">
+          <div id="candy-counter" class="hud-card candy-counter" aria-label="Hidden treats collected">
+            <svg class="candy-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle cx="12" cy="12" r="6" fill="#E34A4F" stroke="#FFF7EE" stroke-width="1.6"/>
+              <path d="M4.5 9.5L7.5 12L4.5 14.5M19.5 9.5L16.5 12L19.5 14.5" stroke="#FFF7EE" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M9.5 8.5C11 10.5 13 13.5 14.5 15.5" stroke="#FFF7EE" stroke-width="1.6" stroke-linecap="round"/>
+            </svg>
+            <span class="candy-nums">
+              <span id="candy-collected">0</span><span class="candy-sep">/</span><span id="candy-total">8</span>
+            </span>
+            <span class="candy-text">Treats</span>
+          </div>
+
+          <button id="mute-toggle" class="hud-card mute-btn" type="button" aria-pressed="true" aria-label="Toggle music-box audio">Muted</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="village-stage-wrap">
+      <div class="village-stage">
+        <canvas id="village-canvas" aria-label="Interactive Gingerbread Village scene"></canvas>
+
+        <div id="village-toast" class="village-toast" hidden role="status" aria-live="polite"></div>
+
+        <div id="celebration-banner" class="celebration-banner" hidden role="status" aria-live="polite">
+          <span class="celebration-sparkle" aria-hidden="true">★</span>
+          <span id="celebration-message"></span>
+          <button id="celebration-close" type="button" aria-label="Close celebration message">Close</button>
+        </div>
+      </div>
+    </main>
+
+    <footer class="village-dock" role="region" aria-label="Village decorating tools">
+      <div class="place-toolbar" role="toolbar" aria-label="Place item toolbar">
+        <span class="toolbar-label">Decorate:</span>
+        <button type="button" class="place-btn is-active" data-place-tool="inspect" aria-pressed="true">Explore</button>
+        <button type="button" class="place-btn" data-place-tool="cottage" aria-pressed="false">Cottage</button>
+        <button type="button" class="place-btn" data-place-tool="candycane" aria-pressed="false">Candy Cane</button>
+        <button type="button" class="place-btn" data-place-tool="snowman" aria-pressed="false">Snowman</button>
+        <button id="clear-placed-btn" class="clear-btn" type="button">Clear Added</button>
+      </div>
+      <p id="hud-hint" class="hud-hint">Click cottages to glow, collect 8 hidden treats, tap the Droid Express, or pick an item to place in the snow.</p>
+    </footer>
+  </div>
+
+  <script defer src="audio.js"></script>
+  <script defer src="scene.js"></script>
+  <script defer src="game.js"></script>
+</body>
+</html>
