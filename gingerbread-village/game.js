@@ -8,13 +8,13 @@
 
   var TOOL_HINTS = {
     inspect:
-      'Explore mode: Click cottages to toggle cozy lights, tap hidden treats to collect, or click the Droid Express train!',
+      'Drag to orbit · Scroll to zoom · Click cottages, 8 hidden treats, or the Droid Express!',
     cottage:
-      'Build mode (Cottage): Click on the snowy village to place a glowing gingerbread cottage.',
+      'Build mode (Cottage): Click on the snowy village ground to place a 3D gingerbread cottage.',
     candycane:
-      'Build mode (Candy Cane): Click on the snowy village to plant a striped candy cane.',
+      'Build mode (Candy Cane): Click on the snowy village ground to plant a striped candy cane.',
     snowman:
-      'Build mode (Snowman): Click on the snowy village to build a cheerful snowman.'
+      'Build mode (Snowman): Click on the snowy village ground to build a cheerful snowman.'
   };
 
   var PLACE_LABELS = {
@@ -60,6 +60,9 @@
     els.muteToggle = document.getElementById('mute-toggle');
     els.placeButtons = Array.prototype.slice.call(
       document.querySelectorAll('.place-btn[data-place-tool]')
+    );
+    els.viewButtons = Array.prototype.slice.call(
+      document.querySelectorAll('.view-btn[data-view]')
     );
     els.clearPlacedBtn = document.getElementById('clear-placed-btn');
     els.hudHint = document.getElementById('hud-hint');
@@ -170,7 +173,7 @@
 
     if (els.canvas) {
       els.canvas.dataset.tool = tool;
-      els.canvas.style.cursor = tool === 'inspect' ? 'pointer' : 'crosshair';
+      els.canvas.style.cursor = tool === 'inspect' ? 'grab' : 'crosshair';
     }
 
     if (els.hudHint) {
@@ -346,6 +349,23 @@
         setTool(tool);
       });
     });
+
+    if (els.viewButtons && els.viewButtons.length) {
+      els.viewButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var view = btn.getAttribute('data-view');
+          var scene = getScene();
+          if (scene && typeof scene.setCameraPreset === 'function') {
+            scene.setCameraPreset(view);
+          }
+          els.viewButtons.forEach(function (b) {
+            var active = b.getAttribute('data-view') === view;
+            b.classList.toggle('is-active', active);
+            b.setAttribute('aria-pressed', active ? 'true' : 'false');
+          });
+        });
+      });
+    }
 
     if (els.clearPlacedBtn) {
       els.clearPlacedBtn.addEventListener('click', function () {

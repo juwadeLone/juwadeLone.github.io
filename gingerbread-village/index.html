@@ -68,7 +68,14 @@
 
     <main class="village-stage-wrap">
       <div class="village-stage">
-        <canvas id="village-canvas" aria-label="Interactive Gingerbread Village scene"></canvas>
+        <canvas id="village-canvas" aria-label="Interactive 3D Gingerbread Village diorama"></canvas>
+
+        <div class="view-switcher" role="group" aria-label="Camera viewpoints">
+          <span class="view-label">View</span>
+          <button type="button" class="view-btn is-active" data-view="overview" aria-pressed="true">Overview</button>
+          <button type="button" class="view-btn" data-view="square" aria-pressed="false">Square</button>
+          <button type="button" class="view-btn" data-view="train" aria-pressed="false">Train</button>
+        </div>
 
         <div id="village-toast" class="village-toast" hidden role="status" aria-live="polite"></div>
 
@@ -89,11 +96,14 @@
         <button type="button" class="place-btn" data-place-tool="snowman" aria-pressed="false">Snowman</button>
         <button id="clear-placed-btn" class="clear-btn" type="button">Clear Added</button>
       </div>
-      <p id="hud-hint" class="hud-hint">Click cottages to glow, collect 8 hidden treats, tap the Droid Express, or pick an item to place in the snow.</p>
+      <p id="hud-hint" class="hud-hint">Drag to orbit · Scroll to zoom · Click cottages, 8 hidden treats, or the Droid Express!</p>
     </footer>
   </div>
 
+  <script defer src="vendor/three-bundle.min.js"></script>
   <script defer src="audio.js"></script>
+  <script defer src="textures.js"></script>
+  <script defer src="models.js"></script>
   <script defer src="scene.js"></script>
   <script defer src="game.js"></script>
 </body>
