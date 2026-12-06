@@ -484,6 +484,115 @@
     return finishTexture(canvas, { srgb: true });
   }
 
+  // Engraved brass plaque for the diorama walnut pedestal
+  function createBrassPlaqueTexture(text) {
+    var canvas = makeCanvas(512, 128);
+    var ctx = canvas.getContext('2d');
+
+    var grad = ctx.createLinearGradient(0, 0, 512, 128);
+    grad.addColorStop(0, '#c89238');
+    grad.addColorStop(0.5, '#f6d57a');
+    grad.addColorStop(1, '#b57b24');
+    ctx.fillStyle = grad;
+    ctx.beginPath();
+    ctx.roundRect(6, 6, 500, 116, 18);
+    ctx.fill();
+
+    ctx.strokeStyle = '#6b3e12';
+    ctx.lineWidth = 5;
+    ctx.stroke();
+
+    ctx.strokeStyle = 'rgba(255, 248, 220, 0.65)';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.roundRect(14, 14, 484, 100, 12);
+    ctx.stroke();
+
+    // Corner rivets
+    var rivets = [[28, 28], [484, 28], [28, 100], [484, 100]];
+    for (var i = 0; i < rivets.length; i++) {
+      ctx.fillStyle = '#704214';
+      ctx.beginPath();
+      ctx.arc(rivets[i][0], rivets[i][1], 5, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    ctx.fillStyle = '#3b1d09';
+    ctx.font = 'bold 34px Georgia, serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(text || 'GINGERBREAD VILLAGE', 256, 66);
+
+    return finishTexture(canvas, { srgb: true });
+  }
+
+  // Festive vertical striped awning / carousel canopy texture
+  function createStripedAwningTexture(colorA, colorB, accentColor) {
+    var size = 256;
+    var canvas = makeCanvas(size, size);
+    var ctx = canvas.getContext('2d');
+    var stripes = 8;
+    var sw = size / stripes;
+
+    for (var i = 0; i < stripes; i++) {
+      ctx.fillStyle = i % 2 === 0 ? (colorA || '#c92a35') : (colorB || '#fff7ec');
+      ctx.fillRect(i * sw, 0, sw, size);
+      if (accentColor && i % 2 === 0) {
+        ctx.fillStyle = accentColor;
+        ctx.fillRect(i * sw + sw - 4, 0, 4, size);
+      }
+    }
+
+    // Subtle fabric weave shading
+    var shade = ctx.createLinearGradient(0, 0, 0, size);
+    shade.addColorStop(0, 'rgba(255, 255, 255, 0.14)');
+    shade.addColorStop(0.75, 'rgba(0, 0, 0, 0.02)');
+    shade.addColorStop(1, 'rgba(0, 0, 0, 0.22)');
+    ctx.fillStyle = shade;
+    ctx.fillRect(0, 0, size, size);
+
+    return finishTexture(canvas, { srgb: true, repeatX: 2, repeatY: 1 });
+  }
+
+  // Spiral lollipop disc texture
+  function createLollipopSwirlTexture(colorA, colorB) {
+    var size = 256;
+    var canvas = makeCanvas(size, size);
+    var ctx = canvas.getContext('2d');
+    var cx = size / 2;
+    var cy = size / 2;
+
+    ctx.fillStyle = colorB || '#fff9f2';
+    ctx.fillRect(0, 0, size, size);
+
+    ctx.strokeStyle = colorA || '#e63946';
+    ctx.lineWidth = 18;
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    var turns = 4.2;
+    var steps = 180;
+    for (var i = 0; i <= steps; i++) {
+      var t = i / steps;
+      var ang = t * Math.PI * 2 * turns;
+      var rad = t * (size * 0.46);
+      var x = cx + Math.cos(ang) * rad;
+      var y = cy + Math.sin(ang) * rad;
+      if (i === 0) ctx.moveTo(x, y);
+      else ctx.lineTo(x, y);
+    }
+    ctx.stroke();
+
+    // Glossy candy highlight
+    var gloss = ctx.createRadialGradient(cx - 32, cy - 32, 8, cx, cy, size * 0.5);
+    gloss.addColorStop(0, 'rgba(255, 255, 255, 0.42)');
+    gloss.addColorStop(0.5, 'rgba(255, 255, 255, 0.05)');
+    gloss.addColorStop(1, 'rgba(0, 0, 0, 0.12)');
+    ctx.fillStyle = gloss;
+    ctx.fillRect(0, 0, size, size);
+
+    return finishTexture(canvas, { srgb: true });
+  }
+
   ns.Textures = {
     createGingerbreadPair: createGingerbreadPair,
     createRoofTilePair: createRoofTilePair,
@@ -495,6 +604,9 @@
     createClockFaceTexture: createClockFaceTexture,
     createDroidPlaqueTexture: createDroidPlaqueTexture,
     createShopSignTexture: createShopSignTexture,
-    createSoftSpriteTexture: createSoftSpriteTexture
+    createSoftSpriteTexture: createSoftSpriteTexture,
+    createBrassPlaqueTexture: createBrassPlaqueTexture,
+    createStripedAwningTexture: createStripedAwningTexture,
+    createLollipopSwirlTexture: createLollipopSwirlTexture
   };
 })(window);

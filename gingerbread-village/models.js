@@ -26,6 +26,13 @@
     var woodTex = T.createWoodBaseTexture();
     var clockTex = T.createClockFaceTexture();
     var droidTex = T.createDroidPlaqueTexture();
+    var plaqueTex = T.createBrassPlaqueTexture('GINGERBREAD VILLAGE');
+    var awningRedTex = T.createStripedAwningTexture('#c92a35', '#fff8ee', '#f0be59');
+    var awningGreenTex = T.createStripedAwningTexture('#1d6b4c', '#fff8ee', '#c92a35');
+    var awningGoldTex = T.createStripedAwningTexture('#d9822b', '#fff8ee', '#8b1e24');
+    var lolliRedTex = T.createLollipopSwirlTexture('#e63946', '#fff9f2');
+    var lolliMintTex = T.createLollipopSwirlTexture('#2a9d8f', '#fff9f2');
+    var lolliBerryTex = T.createLollipopSwirlTexture('#9b5de5', '#fff9f2');
 
     return {
       snow: new THREE.MeshStandardMaterial({
@@ -139,6 +146,60 @@
         emissive: 0xffb946,
         emissiveIntensity: 1.5,
         roughness: 0.25
+      }),
+      warmWindow: new THREE.MeshStandardMaterial({
+        color: 0xffe8ad,
+        emissive: 0xffb045,
+        emissiveIntensity: 1.45,
+        roughness: 0.25
+      }),
+      brassPlaque: new THREE.MeshStandardMaterial({
+        map: plaqueTex,
+        roughness: 0.3,
+        metalness: 0.65
+      }),
+      awningRed: new THREE.MeshStandardMaterial({
+        map: awningRedTex,
+        roughness: 0.55,
+        metalness: 0.04
+      }),
+      awningGreen: new THREE.MeshStandardMaterial({
+        map: awningGreenTex,
+        roughness: 0.55,
+        metalness: 0.04
+      }),
+      awningGold: new THREE.MeshStandardMaterial({
+        map: awningGoldTex,
+        roughness: 0.55,
+        metalness: 0.04
+      }),
+      lollipopMats: [
+        new THREE.MeshPhysicalMaterial({
+          map: lolliRedTex,
+          roughness: 0.18,
+          clearcoat: 0.85,
+          clearcoatRoughness: 0.12
+        }),
+        new THREE.MeshPhysicalMaterial({
+          map: lolliMintTex,
+          roughness: 0.18,
+          clearcoat: 0.85,
+          clearcoatRoughness: 0.12
+        }),
+        new THREE.MeshPhysicalMaterial({
+          map: lolliBerryTex,
+          roughness: 0.18,
+          clearcoat: 0.85,
+          clearcoatRoughness: 0.12
+        })
+      ],
+      reindeerCoat: new THREE.MeshStandardMaterial({
+        color: 0x8d5524,
+        roughness: 0.82
+      }),
+      reindeerLight: new THREE.MeshStandardMaterial({
+        color: 0xdcb486,
+        roughness: 0.8
       }),
       gingerbreadPresets: [
         createCookieMat('#a75c2e', 101),
@@ -1426,6 +1487,996 @@
     );
   }
 
+  // Cute 3D Gingerbread Villager (cookie body, icing smile, gumdrop buttons, scarf)
+  function buildGingerbreadMan(scarfHex, scale, mats, id, name) {
+    var THREE = global.THREE;
+    var root = new THREE.Group();
+    var s = scale || 1;
+    var cookieMat = mats.gingerbreadPresets[1];
+
+    // Torso
+    var body = new THREE.Mesh(new THREE.CylinderGeometry(0.16 * s, 0.19 * s, 0.42 * s, 12), cookieMat);
+    body.scale.set(1, 1, 0.58);
+    body.position.y = 0.42 * s;
+    body.castShadow = true;
+    root.add(body);
+
+    // Head
+    var head = new THREE.Mesh(new THREE.SphereGeometry(0.18 * s, 14, 12), cookieMat);
+    head.scale.set(1, 0.96, 0.65);
+    head.position.y = 0.77 * s;
+    head.castShadow = true;
+    root.add(head);
+
+    // Legs
+    var legGeo = new THREE.CapsuleGeometry(0.065 * s, 0.16 * s, 6, 8);
+    var legL = new THREE.Mesh(legGeo, cookieMat);
+    legL.position.set(-0.09 * s, 0.14 * s, 0);
+    legL.castShadow = true;
+    root.add(legL);
+
+    var legR = new THREE.Mesh(legGeo, cookieMat);
+    legR.position.set(0.09 * s, 0.14 * s, 0);
+    legR.castShadow = true;
+    root.add(legR);
+
+    // Arms
+    var armGeo = new THREE.CapsuleGeometry(0.055 * s, 0.18 * s, 6, 8);
+    var armL = new THREE.Mesh(armGeo, cookieMat);
+    armL.position.set(-0.22 * s, 0.5 * s, 0);
+    armL.rotation.z = 0.68;
+    armL.castShadow = true;
+    root.add(armL);
+
+    var armR = new THREE.Mesh(armGeo, cookieMat);
+    armR.position.set(0.22 * s, 0.5 * s, 0);
+    armR.rotation.z = -0.68;
+    armR.castShadow = true;
+    root.add(armR);
+
+    // Icing eyes & smile
+    var eyeGeo = new THREE.SphereGeometry(0.025 * s, 8, 6);
+    var eyeL = new THREE.Mesh(eyeGeo, mats.icing);
+    eyeL.position.set(-0.06 * s, 0.81 * s, 0.11 * s);
+    root.add(eyeL);
+
+    var eyeR = new THREE.Mesh(eyeGeo, mats.icing);
+    eyeR.position.set(0.06 * s, 0.81 * s, 0.11 * s);
+    root.add(eyeR);
+
+    var smile = new THREE.Mesh(new THREE.TorusGeometry(0.055 * s, 0.015 * s, 6, 12, Math.PI), mats.icing);
+    smile.rotation.z = Math.PI;
+    smile.position.set(0, 0.74 * s, 0.11 * s);
+    root.add(smile);
+
+    // Scarf / bow tie
+    var scarfMat = new THREE.MeshStandardMaterial({ color: scarfHex || '#c92a35', roughness: 0.65 });
+    var scarf = new THREE.Mesh(new THREE.TorusGeometry(0.12 * s, 0.036 * s, 8, 14), scarfMat);
+    scarf.rotation.x = Math.PI * 0.5;
+    scarf.position.y = 0.62 * s;
+    root.add(scarf);
+
+    // Gumdrop buttons
+    var btnColors = [0xe63946, 0x2a9d8f];
+    for (var b = 0; b < 2; b++) {
+      var btn = new THREE.Mesh(
+        new THREE.SphereGeometry(0.032 * s, 8, 6),
+        new THREE.MeshStandardMaterial({ color: btnColors[b], roughness: 0.3 })
+      );
+      btn.position.set(0, (0.48 - b * 0.13) * s, 0.11 * s);
+      root.add(btn);
+    }
+
+    if (id) {
+      tagInteractable(root, 'villager', id, name || 'Gingerbread Villager');
+    }
+
+    return {
+      root: root,
+      armL: armL,
+      armR: armR
+    };
+  }
+
+  // Cute 3D Reindeer with antlers & optional glowing red nose
+  function buildReindeer(hasRedNose, scale, mats) {
+    var THREE = global.THREE;
+    var root = new THREE.Group();
+    var s = scale || 1;
+
+    // Body
+    var body = new THREE.Mesh(new THREE.CapsuleGeometry(0.2 * s, 0.42 * s, 8, 12), mats.reindeerCoat);
+    body.rotation.x = Math.PI * 0.5;
+    body.position.set(0, 0.52 * s, 0);
+    body.castShadow = true;
+    root.add(body);
+
+    // Chest fluff
+    var chest = new THREE.Mesh(new THREE.SphereGeometry(0.16 * s, 10, 8), mats.reindeerLight);
+    chest.position.set(0, 0.54 * s, 0.24 * s);
+    root.add(chest);
+
+    // Legs
+    var legGeo = new THREE.CylinderGeometry(0.042 * s, 0.032 * s, 0.46 * s, 8);
+    var legPositions = [
+      [-0.11, 0.23, 0.2],
+      [0.11, 0.23, 0.2],
+      [-0.11, 0.23, -0.2],
+      [0.11, 0.23, -0.2]
+    ];
+    for (var i = 0; i < legPositions.length; i++) {
+      var leg = new THREE.Mesh(legGeo, mats.reindeerCoat);
+      leg.position.set(legPositions[i][0] * s, legPositions[i][1] * s, legPositions[i][2] * s);
+      leg.castShadow = true;
+      root.add(leg);
+    }
+
+    // Neck & Head
+    var neck = new THREE.Mesh(new THREE.CylinderGeometry(0.09 * s, 0.13 * s, 0.34 * s, 10), mats.reindeerCoat);
+    neck.position.set(0, 0.72 * s, 0.26 * s);
+    neck.rotation.x = 0.35;
+    neck.castShadow = true;
+    root.add(neck);
+
+    var head = new THREE.Mesh(new THREE.SphereGeometry(0.14 * s, 12, 10), mats.reindeerCoat);
+    head.scale.set(0.85, 0.9, 1.28);
+    head.position.set(0, 0.9 * s, 0.38 * s);
+    head.castShadow = true;
+    root.add(head);
+
+    // Nose (Rudolph red glow or dark)
+    var noseMat = hasRedNose
+      ? new THREE.MeshStandardMaterial({
+          color: 0xff2a3c,
+          emissive: 0xff2030,
+          emissiveIntensity: 2.0,
+          roughness: 0.2
+        })
+      : mats.darkIron;
+    var nose = new THREE.Mesh(new THREE.SphereGeometry(0.048 * s, 8, 8), noseMat);
+    nose.position.set(0, 0.9 * s, 0.56 * s);
+    root.add(nose);
+
+    // Festive red collar + brass bell
+    var collar = new THREE.Mesh(new THREE.TorusGeometry(0.125 * s, 0.03 * s, 8, 14), mats.redPaint);
+    collar.rotation.x = Math.PI * 0.38;
+    collar.position.set(0, 0.67 * s, 0.24 * s);
+    root.add(collar);
+
+    var bell = new THREE.Mesh(new THREE.SphereGeometry(0.045 * s, 8, 8), mats.brass);
+    bell.position.set(0, 0.6 * s, 0.36 * s);
+    root.add(bell);
+
+    // Branching antlers
+    var antlerGeo = new THREE.CylinderGeometry(0.018 * s, 0.025 * s, 0.36 * s, 6);
+    for (var side = -1; side <= 1; side += 2) {
+      var ant = new THREE.Mesh(antlerGeo, mats.reindeerLight);
+      ant.position.set(side * 0.1 * s, 1.12 * s, 0.34 * s);
+      ant.rotation.z = -side * 0.42;
+      ant.rotation.x = -0.15;
+      root.add(ant);
+
+      var tine = new THREE.Mesh(new THREE.CylinderGeometry(0.012 * s, 0.016 * s, 0.16 * s, 6), mats.reindeerLight);
+      tine.position.set(side * 0.14 * s, 1.16 * s, 0.39 * s);
+      tine.rotation.z = -side * 0.85;
+      tine.rotation.x = 0.45;
+      root.add(tine);
+    }
+
+    // Little fluffy tail
+    var tail = new THREE.Mesh(new THREE.SphereGeometry(0.065 * s, 8, 6), mats.reindeerLight);
+    tail.position.set(0, 0.6 * s, -0.34 * s);
+    root.add(tail);
+
+    return root;
+  }
+
+  // Festive Parked Sleigh with gifts & twin reindeer
+  function buildSleighScene(mats) {
+    var THREE = global.THREE;
+    var ADDONS = global.THREE_ADDONS;
+    var root = new THREE.Group();
+
+    // Brass runners
+    for (var side = -1; side <= 1; side += 2) {
+      var runnerCurve = new THREE.CatmullRomCurve3([
+        new THREE.Vector3(side * 0.56, 0.08, -0.95),
+        new THREE.Vector3(side * 0.56, 0.08, 0.65),
+        new THREE.Vector3(side * 0.56, 0.24, 1.05),
+        new THREE.Vector3(side * 0.56, 0.46, 0.92)
+      ]);
+      var runner = new THREE.Mesh(new THREE.TubeGeometry(runnerCurve, 20, 0.042, 8, false), mats.brass);
+      runner.castShadow = true;
+      root.add(runner);
+
+      // Runner struts
+      for (var sz = -0.55; sz <= 0.45; sz += 0.95) {
+        var strut = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, 0.3, 6), mats.brass);
+        strut.position.set(side * 0.54, 0.22, sz);
+        root.add(strut);
+      }
+    }
+
+    // Sleigh body
+    var body = new THREE.Mesh(
+      new ADDONS.RoundedBoxGeometry(1.18, 0.52, 1.62, 3, 0.08),
+      mats.redPaint
+    );
+    body.position.set(0, 0.55, -0.05);
+    body.castShadow = true;
+    body.receiveShadow = true;
+    root.add(body);
+
+    // High curved backrest
+    var back = new THREE.Mesh(
+      new ADDONS.RoundedBoxGeometry(1.22, 0.68, 0.18, 3, 0.06),
+      mats.redPaint
+    );
+    back.position.set(0, 0.92, -0.82);
+    back.rotation.x = -0.22;
+    back.castShadow = true;
+    root.add(back);
+
+    // Gold rail trim
+    var trim = new THREE.Mesh(new THREE.BoxGeometry(1.24, 0.06, 1.66), mats.brass);
+    trim.position.set(0, 0.82, -0.05);
+    root.add(trim);
+
+    // Gift pile inside sleigh
+    var giftSpecs = [
+      { x: -0.24, y: 0.78, z: -0.32, s: 0.42, c1: 0x2a9d8f, c2: 0xfff8f0 },
+      { x: 0.24, y: 0.78, z: -0.22, s: 0.36, c1: 0x3a86ff, c2: 0xffd166 },
+      { x: 0.0, y: 0.78, z: 0.22, s: 0.34, c1: 0x9b5de5, c2: 0xfee440 },
+      { x: -0.08, y: 1.14, z: -0.26, s: 0.28, c1: 0xe76f51, c2: 0xfff8f0 }
+    ];
+    for (var g = 0; g < giftSpecs.length; g++) {
+      var gs = giftSpecs[g];
+      var gift = buildGiftBox(gs.s, gs.c1, gs.c2, mats);
+      gift.position.set(gs.x, gs.y, gs.z);
+      gift.rotation.y = g * 0.45;
+      root.add(gift);
+    }
+
+    // Warm front lantern on sleigh
+    var lantern = new THREE.Mesh(new THREE.SphereGeometry(0.11, 10, 8), mats.goldGlow);
+    lantern.position.set(0, 0.92, 0.82);
+    root.add(lantern);
+
+    // Two reindeer harnessed in front
+    var deerL = buildReindeer(true, 0.95, mats);
+    deerL.position.set(-0.48, 0, 2.05);
+    root.add(deerL);
+
+    var deerR = buildReindeer(false, 0.92, mats);
+    deerR.position.set(0.48, 0, 2.05);
+    root.add(deerR);
+
+    // Golden reins
+    for (var rSide = -1; rSide <= 1; rSide += 2) {
+      var reinCurve = new THREE.CatmullRomCurve3([
+        new THREE.Vector3(rSide * 0.46, 0.75, 0.75),
+        new THREE.Vector3(rSide * 0.47, 0.66, 1.45),
+        new THREE.Vector3(rSide * 0.48, 0.64, 2.25)
+      ]);
+      var rein = new THREE.Mesh(new THREE.TubeGeometry(reinCurve, 12, 0.016, 6, false), mats.brass);
+      root.add(rein);
+    }
+
+    tagInteractable(root, 'sleigh', 'sleigh-1', "Santa's Festive Sleigh");
+    return { root: root, deerL: deerL, deerR: deerR };
+  }
+
+  // Lightweight Flying Sleigh + Reindeer for the night sky
+  function buildFlyingSleigh(mats) {
+    var THREE = global.THREE;
+    var root = new THREE.Group();
+
+    var body = new THREE.Mesh(new THREE.BoxGeometry(0.6, 0.34, 0.95), mats.redPaint);
+    root.add(body);
+
+    var runnerL = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.06, 1.25), mats.goldGlow);
+    runnerL.position.set(-0.32, -0.22, 0.08);
+    root.add(runnerL);
+
+    var runnerR = runnerL.clone();
+    runnerR.position.x = 0.32;
+    root.add(runnerR);
+
+    var sack = new THREE.Mesh(new THREE.SphereGeometry(0.28, 10, 8), mats.greenPaint);
+    sack.position.set(0, 0.25, -0.15);
+    root.add(sack);
+
+    var star = new THREE.Mesh(new THREE.SphereGeometry(0.13, 8, 8), mats.goldGlow);
+    star.position.set(0, 0.26, 0.48);
+    root.add(star);
+
+    var leadDeer = buildReindeer(true, 0.65, mats);
+    leadDeer.position.set(0, -0.18, 1.65);
+    root.add(leadDeer);
+
+    return root;
+  }
+
+  // Candy-Cane Fairground Carousel with spinning canopy & bobbing reindeer
+  function buildCarousel(mats) {
+    var THREE = global.THREE;
+    var root = new THREE.Group();
+
+    // Tiered gingerbread & icing platform base
+    var baseStep = new THREE.Mesh(new THREE.CylinderGeometry(2.35, 2.52, 0.26, 28), mats.gingerbreadPresets[0]);
+    baseStep.position.y = 0.13;
+    baseStep.receiveShadow = true;
+    baseStep.castShadow = true;
+    root.add(baseStep);
+
+    var icingRim = new THREE.Mesh(new THREE.TorusGeometry(2.38, 0.08, 8, 36), mats.icing);
+    icingRim.rotation.x = Math.PI * 0.5;
+    icingRim.position.y = 0.26;
+    root.add(icingRim);
+
+    // Spinning turntable group
+    var spinner = new THREE.Group();
+    spinner.position.y = 0.26;
+    root.add(spinner);
+
+    var floor = new THREE.Mesh(new THREE.CylinderGeometry(2.12, 2.18, 0.16, 24), mats.wood);
+    floor.position.y = 0.08;
+    floor.receiveShadow = true;
+    spinner.add(floor);
+
+    // Center festive candy pillar
+    var centerCol = new THREE.Mesh(new THREE.CylinderGeometry(0.38, 0.44, 2.45, 16), mats.candyCane);
+    centerCol.position.y = 1.32;
+    centerCol.castShadow = true;
+    spinner.add(centerCol);
+
+    var centerRing = new THREE.Mesh(new THREE.TorusGeometry(0.45, 0.06, 8, 18), mats.brass);
+    centerRing.rotation.x = Math.PI * 0.5;
+    centerRing.position.y = 1.32;
+    spinner.add(centerRing);
+
+    // 4 candy poles + bobbing miniature reindeer
+    var mounts = [];
+    var mountCount = 4;
+    for (var i = 0; i < mountCount; i++) {
+      var ang = (i / mountCount) * Math.PI * 2;
+      var rx = Math.cos(ang) * 1.48;
+      var rz = Math.sin(ang) * 1.48;
+
+      var pole = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.045, 2.35, 8), mats.brass);
+      pole.position.set(rx, 1.28, rz);
+      spinner.add(pole);
+
+      var deer = buildReindeer(i === 0, 0.68, mats);
+      deer.position.set(rx, 0.45, rz);
+      deer.rotation.y = -ang;
+      spinner.add(deer);
+      mounts.push({ mesh: deer, phase: i * Math.PI * 0.5 });
+    }
+
+    // Striped conical circus/holiday canopy
+    var canopy = new THREE.Mesh(new THREE.ConeGeometry(2.42, 1.38, 24), mats.awningRed);
+    canopy.position.y = 3.12;
+    canopy.castShadow = true;
+    spinner.add(canopy);
+
+    // Canopy valance skirt
+    var valance = new THREE.Mesh(new THREE.CylinderGeometry(2.4, 2.42, 0.24, 24, 1, true), mats.redPaint);
+    valance.position.y = 2.36;
+    spinner.add(valance);
+
+    // Scalloped icing rim + 14 warm glowing bulbs around canopy eaves
+    var bulbs = [];
+    var bulbColors = [0xffd166, 0xff4d6d, 0x4cc9f0, 0x80ed99];
+    for (var b = 0; b < 14; b++) {
+      var ba = (b / 14) * Math.PI * 2;
+      var bx = Math.cos(ba) * 2.42;
+      var bz = Math.sin(ba) * 2.42;
+
+      var bead = new THREE.Mesh(new THREE.SphereGeometry(0.09, 8, 6), mats.icing);
+      bead.position.set(bx, 2.46, bz);
+      spinner.add(bead);
+
+      var bCol = bulbColors[b % bulbColors.length];
+      var bMat = new THREE.MeshStandardMaterial({
+        color: bCol,
+        emissive: bCol,
+        emissiveIntensity: 1.75,
+        roughness: 0.2
+      });
+      var bulb = new THREE.Mesh(new THREE.SphereGeometry(0.065, 8, 6), bMat);
+      bulb.position.set(bx * 0.98, 2.24, bz * 0.98);
+      spinner.add(bulb);
+      bulbs.push({ mat: bMat, phase: b * 0.55 });
+    }
+
+    // Brass spire & glowing star finial
+    var spire = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.08, 0.55, 8), mats.brass);
+    spire.position.y = 4.02;
+    spinner.add(spire);
+
+    var star = new THREE.Mesh(new THREE.OctahedronGeometry(0.24, 0), mats.goldGlow);
+    star.position.y = 4.42;
+    spinner.add(star);
+
+    // Warm interior carousel glow
+    var light = new THREE.PointLight(0xffbe55, 2.1, 8.5, 1.7);
+    light.position.set(0, 2.1, 0);
+    root.add(light);
+
+    tagInteractable(root, 'carousel', 'carousel-1', 'Candy-Cane Carousel');
+
+    return {
+      root: root,
+      spinner: spinner,
+      mounts: mounts,
+      bulbs: bulbs,
+      light: light,
+      boost: 0
+    };
+  }
+
+  // Gingerbread Windmill with rotating frosted wooden sails
+  function buildWindmill(mats) {
+    var THREE = global.THREE;
+    var ADDONS = global.THREE_ADDONS;
+    var root = new THREE.Group();
+    var cookieMat = mats.gingerbreadPresets[3];
+
+    // Snow foundation
+    var plinth = new THREE.Mesh(new THREE.CylinderGeometry(1.52, 1.66, 0.28, 12), mats.icing);
+    plinth.position.y = 0.14;
+    plinth.receiveShadow = true;
+    root.add(plinth);
+
+    // Tapered octagonal cookie tower
+    var tower = new THREE.Mesh(new THREE.CylinderGeometry(0.95, 1.38, 3.65, 8), cookieMat);
+    tower.position.y = 2.08;
+    tower.castShadow = true;
+    tower.receiveShadow = true;
+    root.add(tower);
+
+    // Icing horizontal trim rings
+    var ringY = [0.4, 2.0, 3.85];
+    var ringR = [1.38, 1.18, 0.98];
+    for (var r = 0; r < ringY.length; r++) {
+      var ring = new THREE.Mesh(new THREE.TorusGeometry(ringR[r], 0.065, 8, 16), mats.icing);
+      ring.rotation.x = Math.PI * 0.5;
+      ring.position.y = ringY[r];
+      root.add(ring);
+    }
+
+    // Conical roof + snow cap + brass finial
+    var roof = new THREE.Mesh(new THREE.ConeGeometry(1.24, 1.48, 8), mats.roofPresets[0]);
+    roof.position.y = 4.6;
+    roof.castShadow = true;
+    root.add(roof);
+
+    var snowCap = new THREE.Mesh(new THREE.ConeGeometry(1.12, 0.72, 8), mats.icing);
+    snowCap.position.y = 4.98;
+    root.add(snowCap);
+
+    var finial = new THREE.Mesh(new THREE.SphereGeometry(0.13, 10, 8), mats.goldGlow);
+    finial.position.y = 5.42;
+    root.add(finial);
+
+    // Glowing front door & upper window
+    var door = new THREE.Mesh(
+      new ADDONS.RoundedBoxGeometry(0.56, 0.96, 0.14, 2, 0.05),
+      new THREE.MeshStandardMaterial({ color: 0x572611, roughness: 0.7 })
+    );
+    door.position.set(0, 0.72, 1.3);
+    root.add(door);
+
+    var win = createWindowUnit(0.46, 0.48, mats.warmWindow, mats.icing, cookieMat);
+    win.position.set(0, 2.48, 1.12);
+    root.add(win);
+
+    var sideWinL = createWindowUnit(0.42, 0.44, mats.warmWindow, mats.icing, cookieMat);
+    sideWinL.rotation.y = -Math.PI * 0.5;
+    sideWinL.position.set(-1.16, 1.9, 0);
+    root.add(sideWinL);
+
+    // Rotating 4-blade frosted sails
+    var sailHub = new THREE.Group();
+    sailHub.position.set(0, 3.35, 1.12);
+    root.add(sailHub);
+
+    var hubCap = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.22, 0.32, 12), mats.brass);
+    hubCap.rotation.x = Math.PI * 0.5;
+    sailHub.add(hubCap);
+
+    var tipBulbs = [];
+    for (var b = 0; b < 4; b++) {
+      var armGroup = new THREE.Group();
+      armGroup.rotation.z = (b * Math.PI) / 2 + 0.35;
+
+      var spar = new THREE.Mesh(new THREE.BoxGeometry(0.1, 2.05, 0.07), mats.trunk);
+      spar.position.y = 1.05;
+      spar.castShadow = true;
+      armGroup.add(spar);
+
+      // Lattice sail panel
+      var sailPanel = new THREE.Mesh(
+        new THREE.BoxGeometry(0.44, 1.48, 0.03),
+        mats.icing
+      );
+      sailPanel.position.set(0.24, 1.24, -0.02);
+      sailPanel.castShadow = true;
+      armGroup.add(sailPanel);
+
+      // Candy border stripe on sail
+      var sailTrim = new THREE.Mesh(new THREE.BoxGeometry(0.06, 1.5, 0.05), mats.redPaint);
+      sailTrim.position.set(0.46, 1.24, -0.02);
+      armGroup.add(sailTrim);
+
+      var tipBulb = new THREE.Mesh(new THREE.SphereGeometry(0.06, 8, 6), mats.goldGlow);
+      tipBulb.position.set(0, 2.08, 0.04);
+      armGroup.add(tipBulb);
+      tipBulbs.push(tipBulb);
+
+      sailHub.add(armGroup);
+    }
+
+    var glow = new THREE.PointLight(0xffa94d, 1.4, 6.2, 1.8);
+    glow.position.set(0, 2.1, 1.85);
+    root.add(glow);
+
+    tagInteractable(root, 'windmill', 'windmill-1', 'Gingerbread Windmill');
+
+    return {
+      root: root,
+      sailHub: sailHub,
+      boost: 0
+    };
+  }
+
+  // Festive Holiday Market Stall (striped awning, counter, treats, warm lantern)
+  function buildMarketStall(title, awningMat, signBgHex, mats) {
+    var THREE = global.THREE;
+    var ADDONS = global.THREE_ADDONS;
+    var root = new THREE.Group();
+
+    // Wooden & gingerbread base counter
+    var counter = new THREE.Mesh(
+      new ADDONS.RoundedBoxGeometry(1.95, 0.78, 1.05, 2, 0.05),
+      mats.gingerbreadPresets[0]
+    );
+    counter.position.y = 0.39;
+    counter.castShadow = true;
+    counter.receiveShadow = true;
+    root.add(counter);
+
+    // Icing counter top
+    var topShelf = new THREE.Mesh(
+      new ADDONS.RoundedBoxGeometry(2.12, 0.1, 1.18, 2, 0.04),
+      mats.icing
+    );
+    topShelf.position.y = 0.82;
+    topShelf.receiveShadow = true;
+    root.add(topShelf);
+
+    // 4 candy-cane corner posts
+    var postGeo = new THREE.CylinderGeometry(0.055, 0.055, 1.38, 10);
+    var postCoords = [
+      [-0.88, -0.44],
+      [0.88, -0.44],
+      [-0.88, 0.44],
+      [0.88, 0.44]
+    ];
+    for (var p = 0; p < postCoords.length; p++) {
+      var post = new THREE.Mesh(postGeo, mats.candyCane);
+      post.position.set(postCoords[p][0], 1.48, postCoords[p][1]);
+      post.castShadow = true;
+      root.add(post);
+    }
+
+    // Sloped striped awning roof
+    var roof = new THREE.Mesh(
+      new ADDONS.RoundedBoxGeometry(2.35, 0.12, 1.55, 2, 0.04),
+      awningMat || mats.awningRed
+    );
+    roof.position.set(0, 2.18, 0.05);
+    roof.rotation.x = 0.22;
+    roof.castShadow = true;
+    root.add(roof);
+
+    // Snow icing trim on roof front
+    addIcingBeads(root, -1.08, 2.02, 0.78, 1.08, 2.02, 0.78, 8, 0.065, mats.icing);
+
+    // Hanging shop sign
+    var signTex = ns.Textures.createShopSignTexture(title || 'SWEETS', signBgHex || '#6e1d24', '#ffe4a8');
+    var sign = new THREE.Mesh(
+      new THREE.BoxGeometry(1.18, 0.34, 0.06),
+      new THREE.MeshStandardMaterial({ map: signTex, roughness: 0.4 })
+    );
+    sign.position.set(0, 2.38, 0.56);
+    root.add(sign);
+
+    // Hanging warm glowing lantern inside booth
+    var lantern = new THREE.Mesh(new THREE.SphereGeometry(0.11, 10, 8), mats.goldGlow);
+    lantern.position.set(0, 1.88, 0.12);
+    root.add(lantern);
+
+    // Miniature goods on counter (tiny cocoa mugs, gumdrops, mini gift)
+    var mug1 = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.07, 0.16, 10), mats.redPaint);
+    mug1.position.set(-0.56, 0.95, 0.15);
+    root.add(mug1);
+
+    var mug2 = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.07, 0.16, 10), mats.greenPaint);
+    mug2.position.set(-0.34, 0.95, 0.18);
+    root.add(mug2);
+
+    var jar = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.1, 0.22, 10), mats.icicle);
+    jar.position.set(0.05, 0.98, 0.14);
+    root.add(jar);
+
+    var miniGift = buildGiftBox(0.24, 0xc92a35, 0xffd166, mats);
+    miniGift.position.set(0.54, 0.87, 0.1);
+    miniGift.rotation.y = 0.3;
+    root.add(miniGift);
+
+    return root;
+  }
+
+  // Droid Express Alpine Train Station
+  function buildTrainStation(mats) {
+    var THREE = global.THREE;
+    var ADDONS = global.THREE_ADDONS;
+    var root = new THREE.Group();
+
+    // Raised wooden platform
+    var platform = new THREE.Mesh(
+      new ADDONS.RoundedBoxGeometry(3.4, 0.28, 1.8, 2, 0.05),
+      mats.wood
+    );
+    platform.position.y = 0.14;
+    platform.receiveShadow = true;
+    platform.castShadow = true;
+    root.add(platform);
+
+    // Cozy ticket kiosk cabin at back of platform
+    var cabin = new THREE.Mesh(
+      new ADDONS.RoundedBoxGeometry(1.75, 1.5, 0.95, 3, 0.07),
+      mats.gingerbreadPresets[4]
+    );
+    cabin.position.set(0, 1.03, -0.35);
+    cabin.castShadow = true;
+    root.add(cabin);
+
+    var ticketWin = createWindowUnit(0.68, 0.52, mats.warmWindow, mats.icing, mats.gingerbreadPresets[4]);
+    ticketWin.position.set(0, 1.15, 0.14);
+    root.add(ticketWin);
+
+    // Overhanging snowy platform canopy
+    var canopy = new THREE.Mesh(
+      new ADDONS.RoundedBoxGeometry(3.55, 0.16, 1.95, 3, 0.05),
+      mats.roofPresets[1]
+    );
+    canopy.position.set(0, 2.02, 0.02);
+    canopy.rotation.x = 0.12;
+    canopy.castShadow = true;
+    root.add(canopy);
+
+    var canopySnow = new THREE.Mesh(
+      new ADDONS.RoundedBoxGeometry(3.45, 0.12, 1.85, 3, 0.05),
+      mats.icing
+    );
+    canopySnow.position.set(0, 2.13, 0.02);
+    canopySnow.rotation.x = 0.12;
+    root.add(canopySnow);
+
+    // Front candy-cane support columns
+    for (var sx = -1.45; sx <= 1.46; sx += 2.9) {
+      var col = new THREE.Mesh(new THREE.CylinderGeometry(0.065, 0.065, 1.72, 10), mats.candyCane);
+      col.position.set(sx, 1.12, 0.72);
+      col.castShadow = true;
+      root.add(col);
+    }
+
+    // Station sign plaque
+    var stTex = ns.Textures.createShopSignTexture('EXPRESS', '#1d5d44', '#ffe4a8');
+    var stSign = new THREE.Mesh(
+      new THREE.BoxGeometry(1.38, 0.38, 0.07),
+      new THREE.MeshStandardMaterial({ map: stTex, roughness: 0.4 })
+    );
+    stSign.position.set(0, 2.38, 0.88);
+    root.add(stSign);
+
+    // Station clock & warm lamp
+    var clock = new THREE.Mesh(new THREE.CircleGeometry(0.24, 18), mats.clockFace);
+    clock.position.set(1.18, 1.68, 0.76);
+    root.add(clock);
+
+    var lamp = new THREE.Mesh(new THREE.SphereGeometry(0.11, 8, 8), mats.goldGlow);
+    lamp.position.set(-1.15, 1.72, 0.74);
+    root.add(lamp);
+
+    // Stacked gift luggage on platform
+    var lug = buildGiftBox(0.32, 0xc92a35, 0xffd166, mats);
+    lug.position.set(1.18, 0.28, 0.24);
+    lug.rotation.y = 0.35;
+    root.add(lug);
+
+    return root;
+  }
+
+  // Charming arched wooden & candy-cane pedestrian footbridge
+  function buildFootbridge(mats) {
+    var THREE = global.THREE;
+    var root = new THREE.Group();
+
+    var plankCount = 13;
+    var span = 3.8;
+    for (var i = 0; i < plankCount; i++) {
+      var t = i / (plankCount - 1);
+      var z = (t - 0.5) * span;
+      var archY = Math.sin(t * Math.PI) * 0.56;
+      var plank = new THREE.Mesh(new THREE.BoxGeometry(1.18, 0.08, 0.24), mats.wood);
+      plank.position.set(0, archY, z);
+      plank.rotation.x = -Math.cos(t * Math.PI) * 0.38;
+      plank.castShadow = true;
+      plank.receiveShadow = true;
+      root.add(plank);
+    }
+
+    // Curved candy-cane handrails + end lanterns
+    for (var side = -1; side <= 1; side += 2) {
+      var railPts = [];
+      for (var r = 0; r <= 8; r++) {
+        var rt = r / 8;
+        railPts.push(new THREE.Vector3(side * 0.58, Math.sin(rt * Math.PI) * 0.56 + 0.52, (rt - 0.5) * span));
+      }
+      var railCurve = new THREE.CatmullRomCurve3(railPts);
+      var rail = new THREE.Mesh(new THREE.TubeGeometry(railCurve, 20, 0.045, 8, false), mats.candyCane);
+      rail.castShadow = true;
+      root.add(rail);
+
+      for (var end = -1; end <= 1; end += 2) {
+        var post = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.065, 0.65, 8), mats.trunk);
+        post.position.set(side * 0.58, 0.32, end * (span * 0.5));
+        root.add(post);
+
+        var orb = new THREE.Mesh(new THREE.SphereGeometry(0.085, 8, 8), mats.goldGlow);
+        orb.position.set(side * 0.58, 0.72, end * (span * 0.5));
+        root.add(orb);
+      }
+    }
+
+    return root;
+  }
+
+  // Gingerbread Wishing Well with glowing turquoise-gold ice water
+  function buildWishingWell(mats) {
+    var THREE = global.THREE;
+    var root = new THREE.Group();
+
+    var ring = new THREE.Mesh(new THREE.CylinderGeometry(0.66, 0.72, 0.68, 14), mats.cobble);
+    ring.position.y = 0.34;
+    ring.castShadow = true;
+    ring.receiveShadow = true;
+    root.add(ring);
+
+    var rim = new THREE.Mesh(new THREE.TorusGeometry(0.66, 0.09, 8, 20), mats.icing);
+    rim.rotation.x = Math.PI * 0.5;
+    rim.position.y = 0.68;
+    root.add(rim);
+
+    var water = new THREE.Mesh(
+      new THREE.CircleGeometry(0.58, 16),
+      new THREE.MeshStandardMaterial({
+        color: 0x72d6ff,
+        emissive: 0x38bdf8,
+        emissiveIntensity: 0.75,
+        roughness: 0.15
+      })
+    );
+    water.rotation.x = -Math.PI * 0.5;
+    water.position.y = 0.56;
+    root.add(water);
+
+    for (var s = -1; s <= 1; s += 2) {
+      var post = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 1.15, 8), mats.candyCane);
+      post.position.set(s * 0.62, 1.22, 0);
+      post.castShadow = true;
+      root.add(post);
+    }
+
+    var roofL = new THREE.Mesh(new THREE.BoxGeometry(1.56, 0.08, 0.72), mats.roofPresets[2]);
+    roofL.position.set(0, 1.98, -0.26);
+    roofL.rotation.x = -0.58;
+    roofL.castShadow = true;
+    root.add(roofL);
+
+    var roofR = roofL.clone();
+    roofR.position.z = 0.26;
+    roofR.rotation.x = 0.58;
+    root.add(roofR);
+
+    var snowRidge = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.08, 1.62, 8), mats.icing);
+    snowRidge.rotation.z = Math.PI * 0.5;
+    snowRidge.position.y = 2.18;
+    root.add(snowRidge);
+
+    return root;
+  }
+
+  // Giant Glossy Swirl Lollipop
+  function buildGiantLollipop(variant, scale, mats) {
+    var THREE = global.THREE;
+    var root = new THREE.Group();
+    var s = scale || 1;
+    var lolliMat = mats.lollipopMats[(variant || 0) % mats.lollipopMats.length];
+
+    var stick = new THREE.Mesh(new THREE.CylinderGeometry(0.042 * s, 0.048 * s, 1.28 * s, 10), mats.icing);
+    stick.position.y = 0.64 * s;
+    stick.castShadow = true;
+    root.add(stick);
+
+    var disc = new THREE.Mesh(new THREE.CylinderGeometry(0.38 * s, 0.38 * s, 0.12 * s, 22), lolliMat);
+    disc.rotation.x = Math.PI * 0.5;
+    disc.position.y = 1.48 * s;
+    disc.castShadow = true;
+    root.add(disc);
+
+    var rim = new THREE.Mesh(new THREE.TorusGeometry(0.38 * s, 0.05 * s, 8, 22), mats.icing);
+    rim.position.y = 1.48 * s;
+    root.add(rim);
+
+    var bow = new THREE.Mesh(new THREE.TorusKnotGeometry(0.09 * s, 0.025 * s, 16, 6), mats.redPaint);
+    bow.position.set(0, 1.06 * s, 0.05 * s);
+    bow.scale.set(1.2, 0.65, 0.7);
+    root.add(bow);
+
+    return root;
+  }
+
+  // Snow-dusted Park Bench
+  function buildParkBench(mats) {
+    var THREE = global.THREE;
+    var root = new THREE.Group();
+
+    var seat = new THREE.Mesh(new THREE.BoxGeometry(1.18, 0.07, 0.38), mats.wood);
+    seat.position.y = 0.34;
+    seat.castShadow = true;
+    seat.receiveShadow = true;
+    root.add(seat);
+
+    var back = new THREE.Mesh(new THREE.BoxGeometry(1.18, 0.32, 0.06), mats.wood);
+    back.position.set(0, 0.58, -0.17);
+    back.rotation.x = -0.15;
+    back.castShadow = true;
+    root.add(back);
+
+    var snowTop = new THREE.Mesh(new THREE.BoxGeometry(1.12, 0.06, 0.09), mats.icing);
+    snowTop.position.set(0, 0.75, -0.19);
+    root.add(snowTop);
+
+    for (var s = -1; s <= 1; s += 2) {
+      var leg = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.34, 0.36), mats.darkIron);
+      leg.position.set(s * 0.48, 0.17, 0);
+      root.add(leg);
+    }
+
+    return root;
+  }
+
+  // Cute Winter Penguin for the frozen riverbank
+  function buildPenguin(scale, mats) {
+    var THREE = global.THREE;
+    var root = new THREE.Group();
+    var s = scale || 1;
+
+    var blackMat = new THREE.MeshStandardMaterial({ color: 0x1c2536, roughness: 0.55 });
+    var orangeMat = new THREE.MeshStandardMaterial({ color: 0xf77f00, roughness: 0.5 });
+
+    var body = new THREE.Mesh(new THREE.SphereGeometry(0.2 * s, 12, 10), blackMat);
+    body.scale.set(1, 1.32, 0.92);
+    body.position.y = 0.28 * s;
+    body.castShadow = true;
+    root.add(body);
+
+    var belly = new THREE.Mesh(new THREE.SphereGeometry(0.15 * s, 10, 8), mats.icing);
+    belly.scale.set(0.95, 1.15, 0.65);
+    belly.position.set(0, 0.26 * s, 0.1 * s);
+    root.add(belly);
+
+    var head = new THREE.Mesh(new THREE.SphereGeometry(0.14 * s, 12, 10), blackMat);
+    head.position.y = 0.56 * s;
+    head.castShadow = true;
+    root.add(head);
+
+    var beak = new THREE.Mesh(new THREE.ConeGeometry(0.045 * s, 0.12 * s, 8), orangeMat);
+    beak.rotation.x = Math.PI * 0.5;
+    beak.position.set(0, 0.54 * s, 0.16 * s);
+    root.add(beak);
+
+    var scarf = new THREE.Mesh(new THREE.TorusGeometry(0.11 * s, 0.03 * s, 6, 12), mats.redPaint);
+    scarf.rotation.x = Math.PI * 0.5;
+    scarf.position.y = 0.45 * s;
+    root.add(scarf);
+
+    for (var side = -1; side <= 1; side += 2) {
+      var wing = new THREE.Mesh(new THREE.SphereGeometry(0.06 * s, 8, 6), blackMat);
+      wing.scale.set(0.45, 1.8, 0.7);
+      wing.position.set(side * 0.2 * s, 0.3 * s, 0);
+      wing.rotation.z = side * 0.25;
+      root.add(wing);
+
+      var foot = new THREE.Mesh(new THREE.BoxGeometry(0.09 * s, 0.03 * s, 0.13 * s), orangeMat);
+      foot.position.set(side * 0.08 * s, 0.02 * s, 0.05 * s);
+      root.add(foot);
+    }
+
+    return root;
+  }
+
+  // Low Candy-Cane & Icing Fence Section
+  function buildCandyFence(length, mats) {
+    var THREE = global.THREE;
+    var root = new THREE.Group();
+    var len = length || 2.8;
+    var posts = Math.max(3, Math.round(len / 0.7) + 1);
+
+    for (var i = 0; i < posts; i++) {
+      var x = -len * 0.5 + (i / (posts - 1)) * len;
+      var post = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.05, 0.56, 8), mats.candyCane);
+      post.position.set(x, 0.28, 0);
+      post.castShadow = true;
+      root.add(post);
+
+      var cap = new THREE.Mesh(new THREE.SphereGeometry(0.06, 8, 6), mats.icing);
+      cap.position.set(x, 0.58, 0);
+      root.add(cap);
+    }
+
+    var railTop = new THREE.Mesh(new THREE.BoxGeometry(len, 0.06, 0.05), mats.icing);
+    railTop.position.y = 0.42;
+    root.add(railTop);
+
+    var railBot = new THREE.Mesh(new THREE.BoxGeometry(len, 0.06, 0.05), mats.gingerbreadPresets[2]);
+    railBot.position.y = 0.2;
+    root.add(railBot);
+
+    return root;
+  }
+
+  // Overhead Festive Festoon String Lights between two world points
+  function buildFestoonLights(p1, p2, sag, bulbCount, mats) {
+    var THREE = global.THREE;
+    var root = new THREE.Group();
+    var mid = new THREE.Vector3().addVectors(p1, p2).multiplyScalar(0.5);
+    mid.y -= sag || 0.55;
+
+    var curve = new THREE.QuadraticBezierCurve3(p1, mid, p2);
+    var wire = new THREE.Mesh(
+      new THREE.TubeGeometry(curve, 18, 0.016, 6, false),
+      mats.darkIron
+    );
+    root.add(wire);
+
+    var colors = [0xffd166, 0xff595e, 0x80ed99, 0x4cc9f0, 0xff9f1c];
+    var count = bulbCount || 9;
+    var bulbs = [];
+    for (var i = 1; i <= count; i++) {
+      var t = i / (count + 1);
+      var pt = curve.getPoint(t);
+      var col = colors[i % colors.length];
+      var bMat = new THREE.MeshStandardMaterial({
+        color: col,
+        emissive: col,
+        emissiveIntensity: 1.85,
+        roughness: 0.2
+      });
+      var bulb = new THREE.Mesh(new THREE.SphereGeometry(0.058, 8, 6), bMat);
+      bulb.position.set(pt.x, pt.y - 0.06, pt.z);
+      root.add(bulb);
+      bulbs.push({ mat: bMat, phase: i * 0.65 });
+    }
+
+    return { root: root, bulbs: bulbs };
+  }
+
   ns.Models = {
     createSharedMaterials: createSharedMaterials,
     buildGingerbreadHouse: buildGingerbreadHouse,
@@ -1438,6 +2489,21 @@
     buildTrain: buildTrain,
     buildTreatMesh: buildTreatMesh,
     buildPlacedCottage: buildPlacedCottage,
-    buildGiftBox: buildGiftBox
+    buildGiftBox: buildGiftBox,
+    buildGingerbreadMan: buildGingerbreadMan,
+    buildReindeer: buildReindeer,
+    buildSleighScene: buildSleighScene,
+    buildFlyingSleigh: buildFlyingSleigh,
+    buildCarousel: buildCarousel,
+    buildWindmill: buildWindmill,
+    buildMarketStall: buildMarketStall,
+    buildTrainStation: buildTrainStation,
+    buildFootbridge: buildFootbridge,
+    buildWishingWell: buildWishingWell,
+    buildGiantLollipop: buildGiantLollipop,
+    buildParkBench: buildParkBench,
+    buildPenguin: buildPenguin,
+    buildCandyFence: buildCandyFence,
+    buildFestoonLights: buildFestoonLights
   };
 })(window);
