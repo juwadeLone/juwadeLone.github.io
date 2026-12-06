@@ -35,6 +35,7 @@
       <div class="hud-top-controls" role="region" aria-label="Atmosphere and sound controls">
         <div class="hud-card mode-group" role="group" aria-label="Time and weather mode">
           <button type="button" class="mode-btn" data-mode="day" aria-pressed="false">Day</button>
+          <button type="button" class="mode-btn" data-mode="dusk" aria-pressed="false">Dusk</button>
           <button type="button" class="mode-btn is-active" data-mode="night" aria-pressed="true">Night</button>
           <button type="button" class="mode-btn" data-mode="blizzard" aria-pressed="false">Blizzard</button>
         </div>
@@ -56,7 +57,7 @@
               <path d="M9.5 8.5C11 10.5 13 13.5 14.5 15.5" stroke="#FFF7EE" stroke-width="1.6" stroke-linecap="round"/>
             </svg>
             <span class="candy-nums">
-              <span id="candy-collected">0</span><span class="candy-sep">/</span><span id="candy-total">8</span>
+              <span id="candy-collected">0</span><span class="candy-sep">/</span><span id="candy-total">12</span>
             </span>
             <span class="candy-text">Treats</span>
           </div>
@@ -74,6 +75,8 @@
           <span class="view-label">View</span>
           <button type="button" class="view-btn is-active" data-view="overview" aria-pressed="true">Overview</button>
           <button type="button" class="view-btn" data-view="square" aria-pressed="false">Square</button>
+          <button type="button" class="view-btn" data-view="fairground" aria-pressed="false">Fairground</button>
+          <button type="button" class="view-btn" data-view="river" aria-pressed="false">River</button>
           <button type="button" class="view-btn" data-view="train" aria-pressed="false">Train</button>
         </div>
 
@@ -94,9 +97,13 @@
         <button type="button" class="place-btn" data-place-tool="cottage" aria-pressed="false">Cottage</button>
         <button type="button" class="place-btn" data-place-tool="candycane" aria-pressed="false">Candy Cane</button>
         <button type="button" class="place-btn" data-place-tool="snowman" aria-pressed="false">Snowman</button>
+        <button type="button" class="place-btn" data-place-tool="pine" aria-pressed="false">Pine Tree</button>
+        <button type="button" class="place-btn" data-place-tool="villager" aria-pressed="false">Gingerbread</button>
+        <button type="button" class="place-btn" data-place-tool="lollipop" aria-pressed="false">Lollipop</button>
+        <button type="button" class="place-btn" data-place-tool="lamp" aria-pressed="false">Lamp</button>
         <button id="clear-placed-btn" class="clear-btn" type="button">Clear Added</button>
       </div>
-      <p id="hud-hint" class="hud-hint">Drag to orbit · Scroll to zoom · Click cottages, 8 hidden treats, or the Droid Express!</p>
+      <p id="hud-hint" class="hud-hint">Drag to orbit · Scroll to zoom · Click cottages, carousel, windmill, sleigh, skaters, 12 treats, or the Droid Express!</p>
     </footer>
   </div>
 

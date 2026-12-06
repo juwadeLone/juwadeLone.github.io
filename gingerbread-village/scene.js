@@ -8,6 +8,7 @@
 
   var MODES = {
     day: true,
+    dusk: true,
     night: true,
     blizzard: true
   };
@@ -15,12 +16,18 @@
   var PLACE_TYPES = {
     cottage: true,
     candycane: true,
-    snowman: true
+    snowman: true,
+    pine: true,
+    villager: true,
+    lollipop: true,
+    lamp: true
   };
 
   var CAMERA_PRESETS = {
-    overview: { pos: [0, 16.2, 31.2], target: [0, 0.8, -0.4] },
+    overview: { pos: [0, 16.5, 32.2], target: [0, 0.8, 0.8] },
     square: { pos: [6.4, 5.4, 4.8], target: [0, 2.0, -2.8] },
+    fairground: { pos: [-1.2, 6.2, 20.5], target: [-0.8, 1.4, 10.2] },
+    river: { pos: [11.8, 4.4, 10.6], target: [2.2, 0.8, 5.0] },
     train: { pos: [-7.4, 3.8, 11.4], target: [0.5, 1.0, 4.2] }
   };
 
@@ -92,6 +99,21 @@
 
     heroTree: null,
     streetLamps: [],
+    festoonBulbs: [],
+    carousel: null,
+    windmill: null,
+    sleighScene: null,
+    flyingSleigh: null,
+    villagers: [],
+    skaters: [],
+    penguins: [],
+    firefliesPoints: null,
+    firefliesGeo: null,
+    firefliesData: null,
+    shootingStars: [],
+    shootingStarTimer: 3.5,
+    moonHalo: null,
+    auroraMesh2: null,
     train: null,
     trackCurve: null,
     trainU: 0.14,
@@ -218,7 +240,11 @@
       { id: 'treat-5', name: 'Gumdrop Cluster', kind: 'gumdrops', x: 5.5, z: -2.8 },
       { id: 'treat-6', name: 'Iced Sugar Cookie', kind: 'cookie', x: 7.6, z: 1.2 },
       { id: 'treat-7', name: 'Marshmallow Cocoa', kind: 'cocoa', x: -4.6, z: 7.7 },
-      { id: 'treat-8', name: 'Frosted Pretzel', kind: 'pretzel', x: 4.2, z: 7.9 }
+      { id: 'treat-8', name: 'Frosted Pretzel', kind: 'pretzel', x: 4.2, z: 7.9 },
+      { id: 'treat-9', name: 'Carousel Peppermint', kind: 'peppermint', x: -8.3, z: 11.6 },
+      { id: 'treat-10', name: 'Windmill Star Cookie', kind: 'star', x: -12.6, z: 6.4 },
+      { id: 'treat-11', name: 'Market Sugar Cookie', kind: 'cookie', x: -1.4, z: 13.4 },
+      { id: 'treat-12', name: 'Reindeer Gumdrops', kind: 'gumdrops', x: 10.3, z: 9.8 }
     ];
   }
 
@@ -250,6 +276,15 @@
     brassTrimBot.rotation.x = Math.PI * 0.5;
     brassTrimBot.position.y = -2.14;
     baseGroup.add(brassTrimBot);
+
+    // Engraved brass nameplate on the front of the walnut pedestal
+    var plaqueMesh = new THREE.Mesh(
+      new THREE.BoxGeometry(5.6, 1.15, 0.16),
+      mats.brassPlaque
+    );
+    plaqueMesh.position.set(0, -1.24, ISLAND_RADIUS + 0.55);
+    plaqueMesh.rotation.x = -0.18;
+    baseGroup.add(plaqueMesh);
 
     scene.add(baseGroup);
 
@@ -512,24 +547,270 @@
       state.houses.push(house);
     }
 
-    // 4 Candy-cane streetlamps framing the plaza & bridge
+    // 8 Candy-cane streetlamps framing the plaza, bridge & southern fairground
     var lampSpots = [
-      { x: -3.2, z: 0.7 },
-      { x: 3.2, z: 0.7 },
-      { x: -4.2, z: 3.1 },
-      { x: 4.2, z: 3.1 }
+      { x: -3.2, z: 0.7, rot: 0.35 },
+      { x: 3.2, z: 0.7, rot: Math.PI - 0.35 },
+      { x: -4.2, z: 3.1, rot: 0.45 },
+      { x: 4.2, z: 3.1, rot: Math.PI - 0.45 },
+      { x: -3.1, z: 8.8, rot: 0.2 },
+      { x: 3.7, z: 8.8, rot: Math.PI - 0.2 },
+      { x: -8.6, z: 9.6, rot: 0.55 },
+      { x: 5.2, z: 12.6, rot: Math.PI - 0.5 }
     ];
     state.streetLamps = [];
     for (var l = 0; l < lampSpots.length; l++) {
       var ls = lampSpots[l];
       var lamp = M.buildStreetLamp(mats);
       lamp.root.position.set(ls.x, getTerrainHeight(ls.x, ls.z) - 0.02, ls.z);
-      lamp.root.rotation.y = ls.x < 0 ? 0.35 : Math.PI - 0.35;
+      lamp.root.rotation.y = ls.rot;
       scene.add(lamp.root);
       state.streetLamps.push(lamp);
     }
 
-    // Pine tree clusters around the island
+    // Overhead festive festoon string lights crisscrossing the plaza & market
+    var THREE = global.THREE;
+    state.festoonBulbs = [];
+    var festoonPairs = [
+      [new THREE.Vector3(-3.0, 2.35, 0.7), new THREE.Vector3(3.0, 2.35, 0.7), 0.55, 9],
+      [new THREE.Vector3(-4.0, 2.35, 3.1), new THREE.Vector3(-3.0, 2.35, 0.7), 0.35, 6],
+      [new THREE.Vector3(4.0, 2.35, 3.1), new THREE.Vector3(3.0, 2.35, 0.7), 0.35, 6],
+      [new THREE.Vector3(-3.0, 2.3, 8.8), new THREE.Vector3(3.5, 2.3, 8.8), 0.58, 10],
+      [new THREE.Vector3(-8.4, 2.3, 9.6), new THREE.Vector3(-3.0, 2.3, 8.8), 0.52, 8],
+      [new THREE.Vector3(3.5, 2.3, 8.8), new THREE.Vector3(5.0, 2.3, 12.6), 0.45, 7]
+    ];
+    for (var fp = 0; fp < festoonPairs.length; fp++) {
+      var fest = M.buildFestoonLights(
+        festoonPairs[fp][0],
+        festoonPairs[fp][1],
+        festoonPairs[fp][2],
+        festoonPairs[fp][3],
+        mats
+      );
+      scene.add(fest.root);
+      for (var fb = 0; fb < fest.bulbs.length; fb++) {
+        state.festoonBulbs.push(fest.bulbs[fb]);
+      }
+    }
+
+    // --- Southern Fairground & Meadow Landmarks ---
+    // 1. Candy-Cane Carousel (southwest fairground)
+    var carousel = M.buildCarousel(mats);
+    carousel.root.position.set(-5.6, getTerrainHeight(-5.6, 11.2) - 0.04, 11.2);
+    scene.add(carousel.root);
+    state.carousel = carousel;
+
+    // 2. Gingerbread Windmill (west meadow hill)
+    var windmill = M.buildWindmill(mats);
+    windmill.root.position.set(-10.8, getTerrainHeight(-10.8, 7.6) - 0.04, 7.6);
+    windmill.root.rotation.y = 0.62;
+    scene.add(windmill.root);
+    state.windmill = windmill;
+
+    // 3. Holiday Market Courtyard (3 stalls + central cobblestone pad + Wishing Well)
+    var marketPad = new THREE.Mesh(new THREE.CylinderGeometry(3.5, 3.7, 0.12, 30), mats.cobble);
+    marketPad.position.set(0.3, getTerrainHeight(0.3, 11.4) - 0.02, 11.4);
+    marketPad.receiveShadow = true;
+    scene.add(marketPad);
+
+    var marketRim = new THREE.Mesh(new THREE.TorusGeometry(3.58, 0.08, 8, 36), mats.icing);
+    marketRim.rotation.x = Math.PI * 0.5;
+    marketRim.position.set(0.3, marketPad.position.y + 0.05, 11.4);
+    scene.add(marketRim);
+
+    var well = M.buildWishingWell(mats);
+    well.position.set(0.3, marketPad.position.y + 0.05, 11.0);
+    scene.add(well);
+
+    var stallSpecs = [
+      { title: 'SWEETS', awning: mats.awningRed, bg: '#7d1b24', x: -1.9, z: 13.8, rot: 0.45 },
+      { title: 'CIDER', awning: mats.awningGreen, bg: '#1b553f', x: 0.7, z: 14.4, rot: -0.05 },
+      { title: 'TOYS', awning: mats.awningGold, bg: '#6e3714', x: 3.1, z: 13.1, rot: -0.62 }
+    ];
+    for (var st = 0; st < stallSpecs.length; st++) {
+      var sc = stallSpecs[st];
+      var stall = M.buildMarketStall(sc.title, sc.awning, sc.bg, mats);
+      stall.position.set(sc.x, getTerrainHeight(sc.x, sc.z) - 0.03, sc.z);
+      stall.rotation.y = sc.rot + Math.PI;
+      scene.add(stall);
+    }
+
+    // 4. Parked Festive Sleigh + Twin Reindeer (southeast meadow)
+    var sleighScene = M.buildSleighScene(mats);
+    sleighScene.root.position.set(8.2, getTerrainHeight(8.2, 10.6) - 0.03, 10.6);
+    sleighScene.root.rotation.y = -0.82;
+    scene.add(sleighScene.root);
+    state.sleighScene = sleighScene;
+
+    // 5. Droid Express Alpine Train Station (east trackside)
+    var station = M.buildTrainStation(mats);
+    station.position.set(11.4, getTerrainHeight(11.4, 5.4) - 0.02, 5.4);
+    station.rotation.y = -0.58;
+    scene.add(station);
+
+    // 6. Arched Pedestrian Footbridge across the frozen river (east side)
+    var footbridge = M.buildFootbridge(mats);
+    var fbX = 8.4;
+    footbridge.position.set(fbX, -0.02, getRiverZ(fbX));
+    footbridge.rotation.y = 0.08;
+    scene.add(footbridge);
+
+    // 7. Stepping-stone cookie footpaths connecting plaza, bridge, and market
+    var pathStones = [
+      [-1.8, 2.2], [-1.2, 3.0], [-0.4, 3.6],
+      [2.2, 1.8], [3.5, 2.4], [4.8, 3.1], [5.8, 3.8],
+      [6.3, 7.6], [5.4, 8.6], [4.1, 9.5], [2.8, 10.2],
+      [-0.6, 7.4], [-0.3, 8.4], [0.0, 9.4],
+      [-2.2, 10.8], [-3.3, 11.0]
+    ];
+    for (var psIdx = 0; psIdx < pathStones.length; psIdx++) {
+      var stX = pathStones[psIdx][0];
+      var stZ = pathStones[psIdx][1];
+      var stone = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.48, 0.08, 10), mats.cobble);
+      stone.position.set(stX, getTerrainHeight(stX, stZ) + 0.01, stZ);
+      stone.receiveShadow = true;
+      scene.add(stone);
+    }
+
+    // 8. Snow-dusted Park Benches around plaza & southern courtyard
+    var benchSpots = [
+      { x: -3.2, z: -2.0, rot: Math.PI * 0.5 },
+      { x: 3.2, z: -2.0, rot: -Math.PI * 0.5 },
+      { x: -2.4, z: 9.8, rot: 0.45 },
+      { x: 3.2, z: 9.6, rot: -0.45 }
+    ];
+    for (var bi = 0; bi < benchSpots.length; bi++) {
+      var bSpot = benchSpots[bi];
+      var bench = M.buildParkBench(mats);
+      bench.position.set(bSpot.x, getTerrainHeight(bSpot.x, bSpot.z) - 0.02, bSpot.z);
+      bench.rotation.y = bSpot.rot;
+      scene.add(bench);
+    }
+
+    // 9. Giant Swirl Lollipops & Candy-Cane Fences framing the fairground
+    var lolliSpots = [
+      { x: -8.6, z: 12.2, v: 0, s: 1.05, r: 0.3 },
+      { x: -3.4, z: 14.6, v: 1, s: 0.95, r: -0.2 },
+      { x: 5.1, z: 13.8, v: 2, s: 1.08, r: 0.4 },
+      { x: 11.2, z: 8.6, v: 0, s: 0.95, r: -0.5 },
+      { x: -13.2, z: 5.4, v: 1, s: 1.0, r: 0.55 },
+      { x: -5.2, z: 2.2, v: 2, s: 0.85, r: 0.25 },
+      { x: 5.3, z: 2.0, v: 0, s: 0.85, r: -0.25 }
+    ];
+    for (var li = 0; li < lolliSpots.length; li++) {
+      var lsp = lolliSpots[li];
+      var lolli = M.buildGiantLollipop(lsp.v, lsp.s, mats);
+      lolli.position.set(lsp.x, getTerrainHeight(lsp.x, lsp.z) - 0.03, lsp.z);
+      lolli.rotation.y = lsp.r;
+      scene.add(lolli);
+    }
+
+    var fenceSpecs = [
+      { x: -9.8, z: 11.4, len: 2.6, rot: 0.72 },
+      { x: 6.4, z: 13.4, len: 2.6, rot: -0.55 },
+      { x: 10.6, z: 11.6, len: 2.4, rot: -1.1 },
+      { x: -7.4, z: 14.0, len: 2.6, rot: 0.35 }
+    ];
+    for (var fi = 0; fi < fenceSpecs.length; fi++) {
+      var fsp = fenceSpecs[fi];
+      var fence = M.buildCandyFence(fsp.len, mats);
+      fence.position.set(fsp.x, getTerrainHeight(fsp.x, fsp.z) - 0.02, fsp.z);
+      fence.rotation.y = fsp.rot;
+      scene.add(fence);
+    }
+
+    // 10. Frosted riverbank boulders & snowdrifts along the frozen river
+    var rockSpots = [
+      [-13.8, 3.8, 0.55], [-10.4, 3.1, 0.45], [-6.8, 4.1, 0.5],
+      [-5.2, 6.9, 0.42], [4.2, 6.4, 0.46], [8.8, 6.8, 0.52],
+      [12.4, 7.6, 0.48], [13.9, 5.2, 0.55]
+    ];
+    for (var ri = 0; ri < rockSpots.length; ri++) {
+      var rs = rockSpots[ri];
+      var rock = new THREE.Mesh(
+        new THREE.DodecahedronGeometry(rs[2], 1),
+        ri % 2 === 0 ? mats.icing : mats.snow
+      );
+      rock.scale.set(1.3, 0.62, 1.1);
+      rock.position.set(rs[0], getTerrainHeight(rs[0], rs[1]) + 0.04, rs[1]);
+      rock.receiveShadow = true;
+      rock.castShadow = true;
+      scene.add(rock);
+    }
+
+    // 11. Animated Gingerbread Villagers strolling/waving in the square & market
+    var villagerSpecs = [
+      { id: 'villager-1', name: 'Baker Ginger', scarf: '#e63946', x: -2.2, z: -0.6, rot: 0.6, phase: 0.0 },
+      { id: 'villager-2', name: 'Caroling Cookie', scarf: '#2a9d8f', x: 1.9, z: -0.8, rot: -0.5, phase: 1.4 },
+      { id: 'villager-3', name: 'Market Ginger', scarf: '#ffbe0b', x: -1.3, z: 12.0, rot: 0.3, phase: 2.6 },
+      { id: 'villager-4', name: 'Carousel Kid', scarf: '#8338ec', x: -3.2, z: 11.8, rot: -1.1, phase: 3.9 },
+      { id: 'villager-5', name: 'Sleigh Helper', scarf: '#c92a35', x: 6.2, z: 10.6, rot: 1.0, phase: 5.1 }
+    ];
+    state.villagers = [];
+    for (var vi = 0; vi < villagerSpecs.length; vi++) {
+      var vs = villagerSpecs[vi];
+      var vil = M.buildGingerbreadMan(vs.scarf, 0.92, mats, vs.id, vs.name);
+      var vy = getTerrainHeight(vs.x, vs.z);
+      vil.root.position.set(vs.x, vy, vs.z);
+      vil.root.rotation.y = vs.rot;
+      scene.add(vil.root);
+      state.villagers.push({
+        id: vs.id,
+        name: vs.name,
+        root: vil.root,
+        armL: vil.armL,
+        armR: vil.armR,
+        baseY: vy,
+        phase: vs.phase,
+        hopTimer: 0
+      });
+    }
+
+    // 12. Animated Ice-Skating Gingerbread Villagers on the frozen river!
+    var skaterSpecs = [
+      { id: 'skater-1', name: 'River Skater Pip', scarf: '#3a86ff', cx: -8.6, rx: 2.6, rz: 0.55, speed: 0.68, phase: 0.0 },
+      { id: 'skater-2', name: 'River Skater Mint', scarf: '#ff4d6d', cx: -12.6, rx: 1.9, rz: 0.45, speed: -0.76, phase: 2.2 },
+      { id: 'skater-3', name: 'River Skater Joy', scarf: '#2ec4b6', cx: 10.6, rx: 2.3, rz: 0.5, speed: 0.64, phase: 4.1 }
+    ];
+    state.skaters = [];
+    for (var ski = 0; ski < skaterSpecs.length; ski++) {
+      var sks = skaterSpecs[ski];
+      var sk = M.buildGingerbreadMan(sks.scarf, 0.85, mats, sks.id, sks.name);
+      sk.root.position.set(sks.cx, WATER_LEVEL + 0.02, getRiverZ(sks.cx));
+      scene.add(sk.root);
+      state.skaters.push({
+        id: sks.id,
+        name: sks.name,
+        root: sk.root,
+        armL: sk.armL,
+        armR: sk.armR,
+        cx: sks.cx,
+        rx: sks.rx,
+        rz: sks.rz,
+        speed: sks.speed,
+        phase: sks.phase,
+        hopTimer: 0
+      });
+    }
+
+    // 13. Cute Penguins along the icy riverbanks
+    var penguinSpots = [
+      { x: -6.0, z: 6.4, rot: 0.4, s: 0.9, phase: 0.2 },
+      { x: -5.3, z: 6.7, rot: -0.3, s: 0.72, phase: 1.8 },
+      { x: 8.4, z: 7.4, rot: -0.6, s: 0.86, phase: 3.1 }
+    ];
+    state.penguins = [];
+    for (var pi = 0; pi < penguinSpots.length; pi++) {
+      var psp = penguinSpots[pi];
+      var peng = M.buildPenguin(psp.s, mats);
+      var py = getTerrainHeight(psp.x, psp.z);
+      peng.position.set(psp.x, py - 0.01, psp.z);
+      peng.rotation.y = psp.rot;
+      scene.add(peng);
+      state.penguins.push({ root: peng, baseRotY: psp.rot, phase: psp.phase });
+    }
+
+    // Pine tree clusters around the island perimeter & hills
     var pineSpots = [
       [-10.2, -1.2, 1.05],
       [-9.5, -5.6, 0.92],
@@ -544,7 +825,17 @@
       [6.4, 8.5, 0.9],
       [8.5, 7.4, 1.1],
       [-13.2, 1.8, 1.15],
-      [13.1, 1.6, 1.08]
+      [13.1, 1.6, 1.08],
+      [-13.8, 8.8, 1.18],
+      [-11.8, 11.8, 0.96],
+      [-8.4, 14.2, 1.06],
+      [-4.2, 15.2, 0.86],
+      [4.6, 15.0, 0.92],
+      [8.8, 13.8, 1.12],
+      [12.4, 10.6, 1.05],
+      [14.2, 6.8, 0.95],
+      [-14.6, -2.4, 0.98],
+      [14.4, -2.2, 1.02]
     ];
     for (var p = 0; p < pineSpots.length; p++) {
       var ps = pineSpots[p];
@@ -553,7 +844,7 @@
       scene.add(tree);
     }
 
-    // Two cheerful snowmen along the southern snowy bank
+    // Cheerful snowmen greeting visitors along the river & fairground
     var sm1 = M.buildSnowman('#264653', '#e63946', 1.05, mats);
     sm1.position.set(-5.6, getTerrainHeight(-5.6, 7.4) - 0.04, 7.4);
     sm1.rotation.y = 0.45;
@@ -564,7 +855,12 @@
     sm2.rotation.y = -0.45;
     scene.add(sm2);
 
-    // 8 collectible hidden treats
+    var sm3 = M.buildSnowman('#1d3557', '#f4a261', 0.88, mats);
+    sm3.position.set(-2.6, getTerrainHeight(-2.6, 14.8) - 0.04, 14.8);
+    sm3.rotation.y = 0.25;
+    scene.add(sm3);
+
+    // 12 collectible hidden treats
     var treatCfgs = getTreatConfigs();
     state.treats = [];
     for (var t = 0; t < treatCfgs.length; t++) {
@@ -678,16 +974,74 @@
       ].join('\n')
     });
     state.auroraMesh = new THREE.Mesh(auroraGeo, auroraMat);
-    state.auroraMesh.position.set(0, 11.8, -4);
+    state.auroraMesh.position.set(0, 8.8, -6);
     scene.add(state.auroraMesh);
 
-    // Glowing Moon & Daytime Sun
+    // Secondary softer violet-teal aurora curtain for richer northern sky depth
+    var auroraGeo2 = new THREE.CylinderGeometry(64, 68, 14, 40, 6, true, Math.PI * 0.58, Math.PI * 0.84);
+    state.auroraMesh2 = new THREE.Mesh(auroraGeo2, auroraMat);
+    state.auroraMesh2.position.set(4, 13.5, -10);
+    scene.add(state.auroraMesh2);
+
+    // Glowing Moon with soft atmospheric halo & Daytime Sun
     state.moonMesh = new THREE.Mesh(
       new THREE.SphereGeometry(2.2, 24, 20),
       new THREE.MeshBasicMaterial({ color: 0xfff5d4 })
     );
-    state.moonMesh.position.set(-15, 14.5, -38);
+    state.moonMesh.position.set(-15, 13.2, -38);
     scene.add(state.moonMesh);
+
+    var haloSpriteMat = new THREE.SpriteMaterial({
+      map: ns.Textures.createSoftSpriteTexture(),
+      color: 0xffe8b0,
+      transparent: true,
+      opacity: 0.42,
+      depthWrite: false,
+      blending: THREE.AdditiveBlending
+    });
+    state.moonHalo = new THREE.Sprite(haloSpriteMat);
+    state.moonHalo.position.copy(state.moonMesh.position);
+    state.moonHalo.scale.set(14, 14, 1);
+    scene.add(state.moonHalo);
+
+    // Flying Santa Sleigh gliding across the night sky
+    state.flyingSleigh = ns.Models.buildFlyingSleigh(mats);
+    state.flyingSleigh.position.set(-18, 12.5, -18);
+    scene.add(state.flyingSleigh);
+
+    // Floating golden magic fireflies / sparkles over the village at night & dusk
+    var ffCount = 65;
+    var ffPos = new Float32Array(ffCount * 3);
+    var ffData = [];
+    for (var fi = 0; fi < ffCount; fi++) {
+      var ang = Math.random() * Math.PI * 2;
+      var rad = 2.0 + Math.random() * 13.5;
+      var yBase = 1.1 + Math.random() * 4.2;
+      ffPos[fi * 3] = Math.cos(ang) * rad;
+      ffPos[fi * 3 + 1] = yBase;
+      ffPos[fi * 3 + 2] = Math.sin(ang) * rad;
+      ffData.push({
+        baseX: ffPos[fi * 3],
+        baseY: yBase,
+        baseZ: ffPos[fi * 3 + 2],
+        phase: Math.random() * Math.PI * 2,
+        speed: 0.6 + Math.random() * 0.9
+      });
+    }
+    state.firefliesData = ffData;
+    state.firefliesGeo = new THREE.BufferGeometry();
+    state.firefliesGeo.setAttribute('position', new THREE.BufferAttribute(ffPos, 3));
+    var ffMat = new THREE.PointsMaterial({
+      color: 0xffdf78,
+      size: 0.32,
+      map: ns.Textures.createSoftSpriteTexture(),
+      transparent: true,
+      opacity: 0.78,
+      depthWrite: false,
+      blending: THREE.AdditiveBlending
+    });
+    state.firefliesPoints = new THREE.Points(state.firefliesGeo, ffMat);
+    scene.add(state.firefliesPoints);
 
     state.sunMesh = new THREE.Mesh(
       new THREE.SphereGeometry(3.4, 24, 20),
@@ -793,10 +1147,38 @@
 
       state.starsPoints.visible = false;
       state.auroraMesh.visible = false;
+      if (state.auroraMesh2) state.auroraMesh2.visible = false;
       state.moonMesh.visible = false;
+      if (state.moonHalo) state.moonHalo.visible = false;
+      if (state.flyingSleigh) state.flyingSleigh.visible = false;
+      if (state.firefliesPoints) state.firefliesPoints.visible = false;
       state.sunMesh.visible = true;
       state.cloudsGroup.visible = true;
       if (state.bloomPass) state.bloomPass.strength = 0.16;
+    } else if (mode === 'dusk') {
+      state.skyUniforms.topColor.value.setHex(0x1f2247);
+      state.skyUniforms.bottomColor.value.setHex(0xd97d54);
+      state.scene.fog = new THREE.FogExp2(0x6b4558, 0.0085);
+
+      state.hemiLight.color.setHex(0xffb88c);
+      state.hemiLight.groundColor.setHex(0x4b2a24);
+      state.hemiLight.intensity = 0.72;
+
+      state.sunLight.color.setHex(0xffa96b);
+      state.sunLight.intensity = 1.25;
+      state.fillLight.intensity = 0.42;
+      state.scene.environmentIntensity = 0.2;
+
+      state.starsPoints.visible = true;
+      state.auroraMesh.visible = false;
+      if (state.auroraMesh2) state.auroraMesh2.visible = false;
+      state.moonMesh.visible = true;
+      if (state.moonHalo) state.moonHalo.visible = true;
+      if (state.flyingSleigh) state.flyingSleigh.visible = true;
+      if (state.firefliesPoints) state.firefliesPoints.visible = true;
+      state.sunMesh.visible = false;
+      state.cloudsGroup.visible = true;
+      if (state.bloomPass) state.bloomPass.strength = 0.26;
     } else if (mode === 'blizzard') {
       state.skyUniforms.topColor.value.setHex(0x162944);
       state.skyUniforms.bottomColor.value.setHex(0x4d6b8a);
@@ -813,7 +1195,11 @@
 
       state.starsPoints.visible = false;
       state.auroraMesh.visible = false;
+      if (state.auroraMesh2) state.auroraMesh2.visible = false;
       state.moonMesh.visible = false;
+      if (state.moonHalo) state.moonHalo.visible = false;
+      if (state.flyingSleigh) state.flyingSleigh.visible = false;
+      if (state.firefliesPoints) state.firefliesPoints.visible = false;
       state.sunMesh.visible = false;
       state.cloudsGroup.visible = false;
       if (state.bloomPass) state.bloomPass.strength = 0.3;
@@ -834,7 +1220,11 @@
 
       state.starsPoints.visible = true;
       state.auroraMesh.visible = true;
+      if (state.auroraMesh2) state.auroraMesh2.visible = true;
       state.moonMesh.visible = true;
+      if (state.moonHalo) state.moonHalo.visible = true;
+      if (state.flyingSleigh) state.flyingSleigh.visible = true;
+      if (state.firefliesPoints) state.firefliesPoints.visible = true;
       state.sunMesh.visible = false;
       state.cloudsGroup.visible = false;
       if (state.bloomPass) state.bloomPass.strength = 0.28;
@@ -1153,6 +1543,138 @@
       state.cloudsGroup.position.x = Math.sin(state.time * 0.06) * 3.5;
     }
 
+    // Festoon string lights gentle twinkle
+    for (var fb = 0; fb < state.festoonBulbs.length; fb++) {
+      var fBulb = state.festoonBulbs[fb];
+      fBulb.mat.emissiveIntensity = 1.35 + Math.sin(state.time * 3.0 + fBulb.phase) * 0.6;
+    }
+
+    // Carousel rotation & bobbing reindeer
+    if (state.carousel) {
+      var car = state.carousel;
+      if (car.boost > 0) car.boost = Math.max(0, car.boost - dt * 1.4);
+      car.spinner.rotation.y += dt * (0.68 + car.boost);
+      for (var m = 0; m < car.mounts.length; m++) {
+        var mt = car.mounts[m];
+        mt.mesh.position.y = 0.5 + Math.sin(state.time * 3.1 + mt.phase) * 0.16;
+      }
+      for (var cb = 0; cb < car.bulbs.length; cb++) {
+        var cBulb = car.bulbs[cb];
+        cBulb.mat.emissiveIntensity = 1.3 + Math.sin(state.time * 4.2 + cBulb.phase) * 0.65;
+      }
+    }
+
+    // Windmill rotating sails
+    if (state.windmill) {
+      var wm = state.windmill;
+      if (wm.boost > 0) wm.boost = Math.max(0, wm.boost - dt * 1.6);
+      wm.sailHub.rotation.z -= dt * (0.55 + wm.boost);
+    }
+
+    // Gingerbread villagers gentle bob & wave (+ excited hop when clicked)
+    for (var vi = 0; vi < state.villagers.length; vi++) {
+      var v = state.villagers[vi];
+      var hop = 0;
+      if (v.hopTimer > 0) {
+        v.hopTimer = Math.max(0, v.hopTimer - dt * 2.2);
+        hop = Math.sin(v.hopTimer * Math.PI) * 0.55;
+      }
+      v.root.position.y = v.baseY + Math.abs(Math.sin(state.time * 2.4 + v.phase)) * 0.05 + hop;
+      v.armL.rotation.z = 0.68 + Math.sin(state.time * 3.2 + v.phase) * 0.25;
+      v.armR.rotation.z = -0.68 - Math.cos(state.time * 3.2 + v.phase) * 0.25;
+    }
+
+    // Ice-skating gingerbread villagers gliding smoothly on the frozen river
+    for (var ski = 0; ski < state.skaters.length; ski++) {
+      var sk = state.skaters[ski];
+      var ang = state.time * sk.speed + sk.phase;
+      var nx = sk.cx + Math.cos(ang) * sk.rx;
+      var nz = getRiverZ(nx) + Math.sin(ang * 2) * sk.rz;
+      var dx = nx - sk.root.position.x;
+      var dz = nz - sk.root.position.z;
+      if (Math.hypot(dx, dz) > 0.001) {
+        sk.root.rotation.y = Math.atan2(dx, dz);
+      }
+      var skHop = 0;
+      if (sk.hopTimer > 0) {
+        sk.hopTimer = Math.max(0, sk.hopTimer - dt * 2.2);
+        skHop = Math.sin(sk.hopTimer * Math.PI) * 0.5;
+      }
+      sk.root.position.set(nx, WATER_LEVEL + 0.02 + skHop, nz);
+      sk.root.rotation.z = Math.sin(ang * 2) * 0.14;
+      sk.armL.rotation.z = 0.85 + Math.sin(state.time * 4 + sk.phase) * 0.2;
+      sk.armR.rotation.z = -0.85 - Math.sin(state.time * 4 + sk.phase) * 0.2;
+    }
+
+    // Cute penguins gentle waddle
+    for (var pi = 0; pi < state.penguins.length; pi++) {
+      var pg = state.penguins[pi];
+      pg.root.rotation.z = Math.sin(state.time * 3.0 + pg.phase) * 0.12;
+      pg.root.rotation.y = pg.baseRotY + Math.sin(state.time * 1.1 + pg.phase) * 0.2;
+    }
+
+    // Flying Santa Sleigh gliding gracefully in a wide sky orbit
+    if (state.flyingSleigh && state.flyingSleigh.visible) {
+      var sAng = state.time * 0.18;
+      var sx = Math.cos(sAng) * 26;
+      var sz = Math.sin(sAng) * 18 - 10;
+      var sy = 12.2 + Math.sin(sAng * 2) * 1.6;
+      var nextX = Math.cos(sAng + 0.04) * 26;
+      var nextZ = Math.sin(sAng + 0.04) * 18 - 10;
+      var nextY = 12.2 + Math.sin((sAng + 0.04) * 2) * 1.6;
+      state.flyingSleigh.position.set(sx, sy, sz);
+      state.flyingSleigh.lookAt(nextX, nextY, nextZ);
+    }
+
+    // Floating golden fireflies drift
+    if (state.firefliesPoints && state.firefliesPoints.visible && state.firefliesGeo && state.firefliesData) {
+      var fAttr = state.firefliesGeo.attributes.position;
+      var fArr = fAttr.array;
+      for (var fi = 0; fi < state.firefliesData.length; fi++) {
+        var fd = state.firefliesData[fi];
+        fArr[fi * 3] = fd.baseX + Math.sin(state.time * fd.speed + fd.phase) * 0.65;
+        fArr[fi * 3 + 1] = fd.baseY + Math.cos(state.time * fd.speed * 0.8 + fd.phase) * 0.45;
+        fArr[fi * 3 + 2] = fd.baseZ + Math.cos(state.time * fd.speed * 0.7 + fd.phase) * 0.65;
+      }
+      fAttr.needsUpdate = true;
+    }
+
+    // Periodic shooting stars in night mode
+    if (state.mode === 'night' && state.fxGroup) {
+      state.shootingStarTimer -= dt;
+      if (state.shootingStarTimer <= 0) {
+        state.shootingStarTimer = 5.0 + Math.random() * 6.0;
+        var THREE = global.THREE;
+        var ssMat = new THREE.MeshBasicMaterial({ color: 0xfff8d6, transparent: true, opacity: 1 });
+        var ssMesh = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.12, 3.2), ssMat);
+        var startX = (Math.random() - 0.5) * 46;
+        var startY = 24 + Math.random() * 14;
+        var startZ = -48 - Math.random() * 18;
+        ssMesh.position.set(startX, startY, startZ);
+        var vx = (Math.random() > 0.5 ? 1 : -1) * (24 + Math.random() * 14);
+        var vy = -(10 + Math.random() * 8);
+        var vz = 4;
+        ssMesh.lookAt(startX + vx, startY + vy, startZ + vz);
+        state.fxGroup.add(ssMesh);
+        state.shootingStars.push({ mesh: ssMesh, mat: ssMat, vx: vx, vy: vy, vz: vz, age: 0, maxAge: 1.1 });
+      }
+    }
+    for (var ssi = state.shootingStars.length - 1; ssi >= 0; ssi--) {
+      var stObj = state.shootingStars[ssi];
+      stObj.age += dt;
+      if (stObj.age >= stObj.maxAge) {
+        state.fxGroup.remove(stObj.mesh);
+        stObj.mesh.geometry.dispose();
+        stObj.mat.dispose();
+        state.shootingStars.splice(ssi, 1);
+        continue;
+      }
+      stObj.mesh.position.x += stObj.vx * dt;
+      stObj.mesh.position.y += stObj.vy * dt;
+      stObj.mesh.position.z += stObj.vz * dt;
+      stObj.mat.opacity = 1 - stObj.age / stObj.maxAge;
+    }
+
     // Smooth camera preset fly-to
     if (state.cameraTransition && state.camera && state.controls) {
       var ct = state.cameraTransition;
@@ -1363,6 +1885,15 @@
     for (var h = 0; h < state.houses.length; h++) {
       candidateRoots.push(state.houses[h].root);
     }
+    if (state.carousel) candidateRoots.push(state.carousel.root);
+    if (state.windmill) candidateRoots.push(state.windmill.root);
+    if (state.sleighScene) candidateRoots.push(state.sleighScene.root);
+    for (var vi = 0; vi < state.villagers.length; vi++) {
+      candidateRoots.push(state.villagers[vi].root);
+    }
+    for (var ski = 0; ski < state.skaters.length; ski++) {
+      candidateRoots.push(state.skaters[ski].root);
+    }
     for (var p = 0; p < state.placedItems.length; p++) {
       if (state.placedItems[p].type === 'cottage') {
         candidateRoots.push(state.placedItems[p].root);
@@ -1379,6 +1910,27 @@
             var sw = state.train.stackLocalPos.clone().applyMatrix4(state.train.cars[0].matrixWorld);
             for (var b = 0; b < 5; b++) {
               spawnSmokePuff(sw, 0.24, (Math.random() - 0.5) * 0.8, 2.0 + b * 0.2, 2.2, 0.72);
+            }
+          }
+        } else if (info.type === 'carousel' && state.carousel) {
+          state.carousel.boost = 2.6;
+          spawnSparklesAt(state.carousel.root.position, 18);
+        } else if (info.type === 'windmill' && state.windmill) {
+          state.windmill.boost = 3.2;
+          spawnSparklesAt(state.windmill.root.position, 14);
+        } else if (info.type === 'sleigh' && state.sleighScene) {
+          spawnSparklesAt(state.sleighScene.root.position, 20);
+        } else if (info.type === 'villager') {
+          for (var vk = 0; vk < state.villagers.length; vk++) {
+            if (state.villagers[vk].id === info.id) {
+              state.villagers[vk].hopTimer = 1.0;
+              spawnSparklesAt(state.villagers[vk].root.position, 10);
+            }
+          }
+          for (var skk = 0; skk < state.skaters.length; skk++) {
+            if (state.skaters[skk].id === info.id) {
+              state.skaters[skk].hopTimer = 1.0;
+              spawnSparklesAt(state.skaters[skk].root.position, 10);
             }
           }
         }
@@ -1487,6 +2039,21 @@
     } else if (type === 'candycane') {
       root = ns.Models.buildCandyCane(0.95, state.mats);
       root.rotation.y = (seq * 1.1) % (Math.PI * 2);
+    } else if (type === 'pine') {
+      root = ns.Models.buildPineTree(0.95 + (seq % 3) * 0.12, state.mats, seq * 1.7);
+    } else if (type === 'villager') {
+      var vScarves = ['#e63946', '#2a9d8f', '#ffbe0b', '#8338ec'];
+      var vBuilt = ns.Models.buildGingerbreadMan(vScarves[(seq - 1) % vScarves.length], 0.95, state.mats);
+      root = vBuilt.root;
+      root.rotation.y = Math.atan2(-hitPoint.x, -hitPoint.z);
+    } else if (type === 'lollipop') {
+      root = ns.Models.buildGiantLollipop((seq - 1) % 3, 0.95, state.mats);
+      root.rotation.y = (seq * 0.8) % (Math.PI * 2);
+    } else if (type === 'lamp') {
+      var lBuilt = ns.Models.buildStreetLamp(state.mats);
+      root = lBuilt.root;
+      root.rotation.y = Math.atan2(-hitPoint.x, -hitPoint.z);
+      state.streetLamps.push(lBuilt);
     } else {
       var hats = ['#264653', '#6d2e46', '#1d3557', '#3a0ca3'];
       var scarves = ['#e63946', '#2a9d8f', '#f4a261', '#7209b7'];

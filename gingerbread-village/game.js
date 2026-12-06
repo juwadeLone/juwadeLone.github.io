@@ -3,24 +3,36 @@
 
   var ns = (global.GingerbreadVillage = global.GingerbreadVillage || {});
 
-  var VALID_MODES = ['day', 'night', 'blizzard'];
-  var VALID_TOOLS = ['inspect', 'cottage', 'candycane', 'snowman'];
+  var VALID_MODES = ['day', 'dusk', 'night', 'blizzard'];
+  var VALID_TOOLS = ['inspect', 'cottage', 'candycane', 'snowman', 'pine', 'villager', 'lollipop', 'lamp'];
 
   var TOOL_HINTS = {
     inspect:
-      'Drag to orbit · Scroll to zoom · Click cottages, 8 hidden treats, or the Droid Express!',
+      'Drag to orbit · Scroll to zoom · Click cottages, carousel, windmill, sleigh, skaters, 12 treats, or the Droid Express!',
     cottage:
       'Build mode (Cottage): Click on the snowy village ground to place a 3D gingerbread cottage.',
     candycane:
       'Build mode (Candy Cane): Click on the snowy village ground to plant a striped candy cane.',
     snowman:
-      'Build mode (Snowman): Click on the snowy village ground to build a cheerful snowman.'
+      'Build mode (Snowman): Click on the snowy village ground to build a cheerful snowman.',
+    pine:
+      'Build mode (Pine Tree): Click on the snowy village ground to plant a frosted holiday pine.',
+    villager:
+      'Build mode (Gingerbread): Click on the snowy village ground to add a smiling gingerbread villager.',
+    lollipop:
+      'Build mode (Lollipop): Click on the snowy village ground to plant a giant swirl lollipop.',
+    lamp:
+      'Build mode (Lamp): Click on the snowy village ground to add a glowing candy-cane streetlamp.'
   };
 
   var PLACE_LABELS = {
     cottage: 'gingerbread cottage',
     candycane: 'candy cane',
-    snowman: 'snowman'
+    snowman: 'snowman',
+    pine: 'frosted pine tree',
+    villager: 'gingerbread villager',
+    lollipop: 'giant swirl lollipop',
+    lamp: 'candy-cane streetlamp'
   };
 
   var state = {
@@ -305,6 +317,39 @@
         audio.playTrainWhistle();
       }
       showToast('All aboard the Droid Express!');
+      return;
+    }
+
+    if (hit.type === 'carousel') {
+      if (audio && typeof audio.playHouseChime === 'function') {
+        audio.playHouseChime(2, true);
+      }
+      showToast('The Candy-Cane Carousel spins faster with holiday cheer!');
+      return;
+    }
+
+    if (hit.type === 'windmill') {
+      if (audio && typeof audio.playHouseChime === 'function') {
+        audio.playHouseChime(4, true);
+      }
+      showToast('A winter breeze whirls the Gingerbread Windmill!');
+      return;
+    }
+
+    if (hit.type === 'sleigh') {
+      if (audio && typeof audio.playHouseChime === 'function') {
+        audio.playHouseChime(1, true);
+      }
+      showToast("Jingle bells! Santa's sleigh and reindeer are ready for flight!");
+      return;
+    }
+
+    if (hit.type === 'villager') {
+      if (audio && typeof audio.playPlaceItem === 'function') {
+        audio.playPlaceItem('snowman');
+      }
+      var vLabel = (hit.item && (hit.item.label || hit.item.name)) || 'Gingerbread Villager';
+      showToast(vLabel + ' waves hello!');
     }
   }
 
