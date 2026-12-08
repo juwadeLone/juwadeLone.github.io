@@ -285,7 +285,7 @@ input:focus,select:focus,textarea:focus{box-shadow:none;outline-color:var(--prim
 @media(max-width:560px){.svc.two-col{grid-template-columns:1fr}}
 </style>
 <style id="about-css">
-.lead-card{display:flex;gap:22px;align-items:center;max-width:820px}
+.lead-card{display:flex;gap:22px;align-items:center}
 .avatar{flex:none;width:72px;height:72px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:24px;color:#fff;background:var(--primary)}
 .lead-card .role{color:var(--accent);font-weight:600;margin:2px 0 10px}
 @media(max-width:560px){.lead-card{flex-direction:column;align-items:flex-start}}
@@ -845,13 +845,22 @@ footer h4{color:#fff}footer a{color:#bdb8ad}
   <div class="wrap reveal">
     <div class="idx">About · 关于我们</div>
     <h2>由技术负责人直接对接每个项目。</h2>
+    <p class="lead">没有中间销售环节，从需求拆解、平台选型到上板验收均由一线研发直接推进并书面确认。</p>
     <div class="card lead-card">
       <div class="avatar" aria-hidden="true">JL</div>
       <div>
         <h3>JuLone</h3>
-        <p class="role">技术负责人</p>
+        <p class="role">技术负责人 · FPGA 信号处理与高速系统</p>
         <p class="tag" style="margin:0">负责项目的需求梳理、方案设计与技术交付，覆盖 FPGA 板卡、信号处理算法上板、抗辐射可靠性评估与高速接口 IP。</p>
       </div>
+    </div>
+    <div class="svc three">
+      <article class="card"><i class="no">01</i><h3>板卡与算法实测交付</h3><p class="tag">覆盖 Artix-7 / Kintex-7 / Virtex-7 平台。</p>
+        <ul class="feat one"><li>原理图、PCB 设计与 DDR3 / 千兆网 / PCIe 调通</li><li>MATLAB / Python 模型定点化、RTL 实现与逐点比对</li><li>已实测 4096×4096 定点 CSA 与 BP 成像链路</li></ul></article>
+      <article class="card"><i class="no">02</i><h3>在轨仿真与故障注入</h3><p class="tag">量化星载 / 机载配置存储器抗辐射表现。</p>
+        <ul class="feat one"><li>SPENVIS / Weibull / IGRF-13 模型与 Geant4 复核</li><li>基于 Vivado SEM 的 12,000 次板级故障注入实测</li><li>提供 TMR / ECC 加固对比与可复查评估报告</li></ul></article>
+      <article class="card"><i class="no">03</i><h3>高速 IP 与透明授权</h3><p class="tag">面向 Versal / UltraScale+ / RFSoC 高带宽系统。</p>
+        <ul class="feat one"><li>100GbE TCP/UDP（98.9 Gb/s）、NVMe、AXI DMA、JESD204</li><li>提供免费评估网表先在用户板卡上板实测</li><li>书面约定交付清单、周期与验收测试标准</li></ul></article>
     </div>
   </div>
 </section>
@@ -891,7 +900,6 @@ footer h4{color:#fff}footer a{color:#bdb8ad}
           <p><b>邮箱：</b><a href="mailto:zhuao1906233797@gmail.com" style="color:var(--accent)">zhuao1906233797@gmail.com</a></p>
           <button class="btn copymail" type="button" data-mail="zhuao1906233797@gmail.com">复制邮箱地址</button>
         </div>
-        
       </div>
       <form id="f" method="post">
         <label>称呼<input name="name" required></label>
@@ -939,8 +947,9 @@ const links=[...document.querySelectorAll('nav.sec a')];
 const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}}),{rootMargin:'-45% 0px -50% 0px'});
 links.forEach(a=>{const t=document.querySelector(a.getAttribute('href'));t&&so.observe(t)});
 const f=document.getElementById('f'),st=document.getElementById('st');
-const body=()=>{const d=new FormData(f);return `姓名：${d.get('name')}\n邮箱：${d.get('email')}\n单位：${d.get('org')}\n关注方向：${d.get('topic')}\n\n需求描述：\n${d.get('msg')}`};
-f.onsubmit=e=>{e.preventDefault();const o=f.topic.selectedOptions[0];location.href='mailto:'+o.dataset.to+'?subject='+encodeURIComponent('项目咨询 - '+o.text)+'&body='+encodeURIComponent(body());st.textContent='已打开邮件客户端草稿（发往 '+o.dataset.to+'）。'};
+const val=k=>String(new FormData(f).get(k)||'').trim();
+const body=()=>`姓名：${val('name')}\n邮箱：${val('email')}\n单位：${val('org')||'未填写'}\n关注方向：${val('topic')}\n\n需求描述：\n${val('msg')}`;
+f.onsubmit=e=>{e.preventDefault();const o=f.topic.selectedOptions[0],to=o.dataset.to||'zhuao1906233797@gmail.com';location.href='mailto:'+to+'?subject='+encodeURIComponent('项目咨询 - '+o.text)+'&body='+encodeURIComponent(body());st.textContent='已打开邮件客户端草稿（发往 '+to+'）。'};
 document.getElementById('cp').onclick=()=>cpText(body(),()=>st.textContent='已复制到剪贴板。');
 </script>
 <div id="progress"></div>

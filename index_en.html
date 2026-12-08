@@ -285,7 +285,7 @@ input:focus,select:focus,textarea:focus{box-shadow:none;outline-color:var(--prim
 @media(max-width:560px){.svc.two-col{grid-template-columns:1fr}}
 </style>
 <style id="about-css">
-.lead-card{display:flex;gap:22px;align-items:center;max-width:820px}
+.lead-card{display:flex;gap:22px;align-items:center}
 .avatar{flex:none;width:72px;height:72px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:24px;color:#fff;background:var(--primary)}
 .lead-card .role{color:var(--accent);font-weight:600;margin:2px 0 10px}
 @media(max-width:560px){.lead-card{flex-direction:column;align-items:flex-start}}
@@ -845,13 +845,22 @@ footer h4{color:#fff}footer a{color:#bdb8ad}
   <div class="wrap reveal">
     <div class="idx">About</div>
     <h2>Every project is handled by our technical lead.</h2>
+    <p class="lead">No sales handoff — requirements scoping, platform selection and on-board acceptance are driven directly by the engineering lead and agreed in writing.</p>
     <div class="card lead-card">
       <div class="avatar" aria-hidden="true">JL</div>
       <div>
         <h3>JuLone</h3>
-        <p class="role">Technical Lead</p>
+        <p class="role">Technical Lead · FPGA Signal Processing &amp; High-Speed Systems</p>
         <p class="tag" style="margin:0">Leads requirements, solution design and technical delivery across FPGA boards, signal-processing algorithms on FPGA, radiation reliability assessment and high-speed interface IP.</p>
       </div>
+    </div>
+    <div class="svc three">
+      <article class="card"><i class="no">01</i><h3>Board &amp; algorithm delivery</h3><p class="tag">Across Artix-7, Kintex-7 and Virtex-7 platforms.</p>
+        <ul class="feat one"><li>Schematics, PCB layout and DDR3 / GbE / PCIe bring-up</li><li>Fixed-point conversion, RTL and point-by-point model verification</li><li>On-board 4096×4096 fixed-point CSA and BP imaging pipelines</li></ul></article>
+      <article class="card"><i class="no">02</i><h3>In-orbit &amp; injection rigor</h3><p class="tag">Quantifying configuration-memory reliability for space and air.</p>
+        <ul class="feat one"><li>SPENVIS, Weibull and IGRF-13 rates cross-checked with Geant4</li><li>12,000 board-level Vivado SEM fault-injection runs</li><li>Documented TMR / ECC trade-offs and auditable reports</li></ul></article>
+      <article class="card"><i class="no">03</i><h3>High-speed IP &amp; clear terms</h3><p class="tag">Targeting Versal, UltraScale+ and RFSoC bandwidth.</p>
+        <ul class="feat one"><li>100GbE TCP/UDP (98.9 Gb/s), NVMe, AXI DMA and JESD204B/C</li><li>Free evaluation netlists tested on your hardware first</li><li>Deliverables, schedule and acceptance criteria confirmed in writing</li></ul></article>
     </div>
   </div>
 </section>
@@ -938,8 +947,9 @@ const links=[...document.querySelectorAll('nav.sec a')];
 const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}}),{rootMargin:'-45% 0px -50% 0px'});
 links.forEach(a=>{const t=document.querySelector(a.getAttribute('href'));t&&so.observe(t)});
 const f=document.getElementById('f'),st=document.getElementById('st');
-const body=()=>{const d=new FormData(f);return `Name: ${d.get('name')}\nEmail: ${d.get('email')}\nOrganization: ${d.get('org')}\nTopic: ${d.get('topic')}\n\nRequirements:\n${d.get('msg')}`};
-f.onsubmit=e=>{e.preventDefault();location.href='mailto:zhuao1906233797@gmail.com?subject='+encodeURIComponent('Project Inquiry - '+new FormData(f).get('topic'))+'&body='+encodeURIComponent(body());st.textContent='Email draft opened in your mail client.'};
+const val=k=>String(new FormData(f).get(k)||'').trim();
+const body=()=>`Name: ${val('name')}\nEmail: ${val('email')}\nOrganization: ${val('org')||'Not provided'}\nTopic: ${val('topic')}\n\nRequirements:\n${val('msg')}`;
+f.onsubmit=e=>{e.preventDefault();const to='zhuao1906233797@gmail.com';location.href='mailto:'+to+'?subject='+encodeURIComponent('Project Inquiry - '+val('topic'))+'&body='+encodeURIComponent(body());st.textContent='Email draft opened in your mail client ('+to+').'};
 document.getElementById('cp').onclick=()=>cpText(body(),()=>st.textContent='Copied to clipboard.');
 </script>
 <div id="progress"></div>

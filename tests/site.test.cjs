@@ -316,3 +316,88 @@ test("board-level injection data is internally consistent and matches the headli
   for(const b of bp.builds)assert.ok(Math.abs(b.vuln-bpSheet.builds[b.id].failure.xsec)<1,b.id);
   for(const source of data.sources)assert.match(source.sha256,/^[a-f0-9]{64}$/);
 });
+
+test("about engineering cards, contact email and no-citation rule hold across both languages",()=>{
+  for(const page of [html,htmlEn]){
+    const about=page.slice(page.indexOf('id="about"'),page.indexOf('id="faq"'));
+    assert.ok(about.includes('class="card lead-card"'),"lead card present");
+    assert.equal((about.match(/<article class="card">/g)||[]).length,3,"three capability cards in #about");
+    const inquiry=page.slice(page.indexOf('id="inquiry"'),page.indexOf("<footer>"));
+    assert.ok(inquiry.includes("zhuao1906233797@gmail.com"),"consistent contact email in #inquiry");
+    assert.doesNotMatch(page,/doi\.org|IEEE|论文|课题组|Second Brain|research group/i);
+  }
+});
+
+test("gingerbread-village assets are local, syntactically valid and interactive controls initialize",()=>{
+  const villageDir=path.join(root,"gingerbread-village");
+  const villageHtml=fs.readFileSync(path.join(villageDir,"index.html"),"utf8");
+  for(const [,raw] of villageHtml.matchAll(/(?:src|href)="([^"]+)"/g)){
+    const reference=raw.split("?")[0];
+    assert.doesNotMatch(reference,/^https?:\/\//,"must not rely on external CDN assets: "+reference);
+    if(reference.startsWith("#"))continue;
+    assert.ok(fs.existsSync(path.resolve(villageDir,reference)),reference);
+  }
+  assert.ok(fs.existsSync(path.join(villageDir,"vendor/THREE_LICENSE")));
+  assert.ok(villageHtml.includes('href="../index_en.html"'));
+
+  for(const file of ["audio.js","textures.js","models.js","scene.js","game.js"]){
+    const code=fs.readFileSync(path.join(villageDir,file),"utf8");
+    assert.doesNotThrow(()=>new vm.Script(code,{filename:file}),file);
+  }
+
+  const makeEl=(attrs={})=>{
+    const classes=new Set();
+    const listeners={};
+    return {
+      dataset:{},style:{},hidden:false,textContent:"",value:attrs.value||"",
+      classList:{
+        add:c=>classes.add(c),remove:c=>classes.delete(c),
+        toggle:(c,force)=>{if(force===undefined){if(classes.has(c)){classes.delete(c);return false;}classes.add(c);return true;}force?classes.add(c):classes.delete(c);return Boolean(force);},
+        contains:c=>classes.has(c)
+      },
+      getAttribute:k=>attrs[k]??null,
+      setAttribute:(k,v)=>{attrs[k]=String(v);},
+      addEventListener:(ev,fn)=>{(listeners[ev]=listeners[ev]||[]).push(fn);},
+      _listeners:listeners
+    };
+  };
+  const modeBtns=["day","dusk","night","blizzard"].map(m=>makeEl({"data-mode":m}));
+  const viewBtns=["overview","square","fairground","river","train"].map(v=>makeEl({"data-view":v}));
+  const toolBtns=["inspect","cottage","candycane","snowman","pine","villager","lollipop","lamp"].map(t=>makeEl({"data-place-tool":t}));
+  const byId={
+    "village-canvas":makeEl(),"village-toast":makeEl(),"celebration-banner":makeEl(),
+    "celebration-message":makeEl(),"celebration-close":makeEl(),"snowfall-slider":makeEl({value:"45"}),
+    "snowfall-value":makeEl(),"candy-collected":makeEl(),"candy-total":makeEl(),
+    "mute-toggle":makeEl(),"clear-placed-btn":makeEl(),"hud-hint":makeEl()
+  };
+  let activeMode="night",activeView="overview",snowfall=45,placed=0;
+  const ctx={
+    Number,Boolean,String,Array,Math,isFinite,performance:{now:()=>0},
+    setTimeout:()=>1,clearTimeout:()=>{},
+    document:{
+      readyState:"complete",body:makeEl(),
+      getElementById:id=>byId[id]||null,
+      querySelectorAll:sel=>sel.includes("data-mode")?modeBtns:sel.includes("data-view")?viewBtns:sel.includes("data-place-tool")?toolBtns:[],
+      addEventListener:()=>{}
+    },
+    GingerbreadVillage:{
+      Scene:{
+        init:()=>{},setMode:m=>{activeMode=m;},setSnowfall:s=>{snowfall=s;},
+        setCameraPreset:v=>{activeView=v;},clearPlacedItems:()=>{const n=placed;placed=0;return n;},
+        getTreatCounts:()=>({collected:0,total:12}),
+        getDebugState:()=>({mode:activeMode,snowfall,treatsCollected:0,treatsTotal:12,placedCount:placed,houses:[]})
+      },
+      Audio:{isMuted:()=>true,unlock:()=>{},toggleMute:()=>{}}
+    }
+  };
+  ctx.window=ctx;
+  vm.runInNewContext(fs.readFileSync(path.join(villageDir,"game.js"),"utf8"),ctx);
+  assert.equal(ctx.GingerbreadVillage.Game.getState().treatsTotal,12);
+  for(const btn of modeBtns)btn._listeners.click[0]();
+  assert.equal(activeMode,"blizzard");
+  assert.equal(snowfall,85);
+  for(const btn of viewBtns)btn._listeners.click[0]();
+  assert.equal(activeView,"train");
+  assert.equal(ctx.GingerbreadVillage.Game.setTool("cottage"),"cottage");
+  assert.equal(ctx.GingerbreadVillage.Game.getState().tool,"cottage");
+});

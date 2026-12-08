@@ -1,6 +1,8 @@
 # juwade · Radiation-tolerant spaceborne SAR design
 
-Chinese / English FPGA solution showcase, built with plain HTML, CSS and JavaScript.
+Chinese / English FPGA solution showcase (`index.html` and `index_en.html`),
+built with plain HTML, CSS and JavaScript, alongside an interactive radiation
+Monte Carlo viewer (`radiation-lab.html`) and a 3D holiday diorama (`gingerbread-village/`).
 The previous research dashboard is preserved, unchanged, at `research.html`.
 
 ## Run locally
@@ -52,23 +54,33 @@ The three research sources are:
 - [Fault-tolerant FFT](https://github.com/juwadeLone/fault_tolerant_SDF_FFT_designs)
 - [BP fault-injection platform](https://github.com/juwadeLone/BP_FT_platform)
 
-Select Chinese / English in the header. The preference is stored locally;
-`?lang=zh` and `?lang=en` provide explicit language links.
-The retained research dashboard is the original Chinese page.
+Select Chinese / English via the `EN` / `中文` toggle in the header, which links
+between the mirrored bilingual pages `index.html` (Simplified Chinese) and
+`index_en.html` (English). The retained research dashboard (`research.html`)
+keeps the original Chinese page and legacy `?lang=zh` / `?lang=en` catalog helpers.
 
 ## Inquiries
 
-The validated form creates a visible email draft addressed to the existing public
-contact address, `1906233797@qq.com`. It does **not** send, upload or store inquiries.
-Visitors explicitly open their email application to send it. Copy and UTF-8 text
-download fallbacks work without an email handler. Only the language preference is
-persisted; no contact data is saved to local storage.
+The validated forms on `index.html` and `index_en.html` create a visible email
+draft addressed to `zhuao1906233797@gmail.com` (the preserved legacy `assets/site.js`
+and `research.html` retain the earlier `1906233797@qq.com` address). It does **not**
+send, upload or store inquiries. Visitors explicitly open their email application
+to send it, or copy the formatted inquiry text to the clipboard.
 
 Before a commercial launch, confirm the contact address, actual product configurations,
 photos, availability, commercial rights and delivery terms with the owner. This initial
 site has no payment, customer database, analytics or flight-qualification claims.
 
-## Checks
+## Interactive experiences (`radiation-lab.html` & `gingerbread-village/`)
+
+- `radiation-lab.html`: Bilingual Monte Carlo radiation effects viewer with bundled
+  SPENVIS CREME96 spectra, Weibull cross-sections and Geant4-anchored rates.
+- `gingerbread-village/`: Self-contained interactive 3D Three.js diorama featuring
+  procedural textures and models, four atmosphere modes (`day`, `dusk`, `night`,
+  `blizzard`), five camera presets (`overview`, `square`, `fairground`, `river`,
+  `train`), twelve collectible treats, and placeable holiday decorations. All
+  runtime code (including `gingerbread-village/vendor/three-bundle.min.js`) is
+  bundled locally with no external CDN requests.
 
 ## Experiment datasheets
 
@@ -100,6 +112,11 @@ node --check assets/catalog.js
 node --check assets/catalog-render.js
 node --check assets/catalog-sources.js
 node --check assets/solution-translations.js
+node --check gingerbread-village/audio.js
+node --check gingerbread-village/textures.js
+node --check gingerbread-village/models.js
+node --check gingerbread-village/scene.js
+node --check gingerbread-village/game.js
 node --test tests/site.test.cjs
 python3 -m unittest discover -s tests -p 'test_*.py'
 git diff --check
